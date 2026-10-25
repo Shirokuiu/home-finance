@@ -33,7 +33,7 @@ const mockDataSource: TableProps<TransactionDataType>['dataSource'] = [
 
 function RecentTransactionsModule() {
   return (
-    <div className="recent-transaction-module">
+    <div className="recent-transaction-module layout-panel">
       <Flex justify="space-between">
         <h2 className="tp-reset tp-18-20-600 recent-transaction-module__title">
           Последние операции

@@ -1,5 +1,5 @@
 function CategoriesPage() {
-  return <h1>CategoriesPage</h1>;
+  return <div className="categories-page layout-panel" />;
 }
 
 export default CategoriesPage;
