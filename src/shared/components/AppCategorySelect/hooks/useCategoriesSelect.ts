@@ -8,7 +8,7 @@ export const useCategoriesSelect = ({
   options: SelectProps['options'];
   defaultCategories?: string[];
 }) => {
-  const ALL = 'CATEGORIES_ALL' as const;
+  const ALL = 'CATEGORIES_ALL';
   const [selectedCategories, setSelectedCategories] = useState<string[]>(defaultCategories);
 
   const handleCategoriesChange = (next: string[]) => {

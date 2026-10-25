@@ -1,9 +1,11 @@
-import { CATEGORY_OPTIONS } from 'src/modules/TransactionsModule/constants';
+import { useCategoriesSelect } from 'src/shared/components/AppCategorySelect/hooks';
 import AppSelect from 'src/shared/components/AppSelect/AppSelect';
-import { useCategoriesSelect } from 'src/modules/TransactionsModule/hooks';
-import TransactionsFilterCategoriesMaxTagPlaceholder from 'src/modules/TransactionsModule/components/TransactionsFilterCategoriesMaxTagPlaceholder/TransactionsFilterCategoriesMaxTagPlaceholder';
+import { CATEGORY_OPTIONS } from 'src/shared/components/AppCategorySelect/constants';
+import AppCategorySelectMaxTagPlaceholder from 'src/shared/components/AppCategorySelect/components/AppCategorySelectMaxTagPlaceholder/AppCategorySelectMaxTagPlaceholder';
 
-function TransactionsFilterCategories() {
+import './AppCategorySelect.scss';
+
+function AppCategorySelect() {
   const { selectedCategories, options, handleCategoriesChange } = useCategoriesSelect({
     defaultCategories: ['CATEGORIES_ALL'],
     options: CATEGORY_OPTIONS,
@@ -11,7 +13,7 @@ function TransactionsFilterCategories() {
 
   return (
     <AppSelect
-      className="transactions-filters__option-select"
+      className="app-category-select__option-select"
       mode="multiple"
       value={selectedCategories}
       size="large"
@@ -21,7 +23,7 @@ function TransactionsFilterCategories() {
       allowClear
       maxTagCount="responsive"
       maxTagPlaceholder={(omittedValues) => (
-        <TransactionsFilterCategoriesMaxTagPlaceholder omittedValues={omittedValues} />
+        <AppCategorySelectMaxTagPlaceholder omittedValues={omittedValues} />
       )}
       popupMatchSelectWidth={400}
       onChange={handleCategoriesChange}
@@ -29,4 +31,4 @@ function TransactionsFilterCategories() {
   );
 }
 
-export default TransactionsFilterCategories;
+export default AppCategorySelect;

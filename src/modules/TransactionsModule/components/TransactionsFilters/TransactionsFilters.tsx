@@ -3,7 +3,7 @@ import AppAutocomplete from 'src/shared/components/AppAutocomplete/AppAutocomple
 import { Flex } from 'antd';
 import AppSelect from 'src/shared/components/AppSelect/AppSelect';
 import { PERIOD_OPTIONS } from 'src/modules/TransactionsModule/constants';
-import TransactionsFilterCategories from 'src/modules/TransactionsModule/components/TransactionsFilterCategories/TransactionsFilterCategories';
+import AppCategorySelect from 'src/shared/components/AppCategorySelect/AppCategorySelect';
 
 import './transactions-filters.scss';
 
@@ -15,7 +15,7 @@ function TransactionsFilters({ className = '' }: PropsWithCssClassName) {
           <AppAutocomplete />
         </div>
         <Flex gap="10px" className="transactions-filters__options">
-          <TransactionsFilterCategories />
+          <AppCategorySelect />
           <AppSelect
             className="transactions-filters__option-select"
             size="large"
