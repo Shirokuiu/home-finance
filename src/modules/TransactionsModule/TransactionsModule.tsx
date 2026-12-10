@@ -1,7 +1,11 @@
 import { Flex } from 'antd';
-import TransactionsFilters from 'src/modules/TransactionsModule/components/TransactionsFilters/TransactionsFilters';
 import TransactionsTable from 'src/modules/TransactionsModule/components/TransactionsTable/TransactionsTable';
 import TransactionsAdd from 'src/modules/TransactionsModule/components/TransactionsAdd/TransactionsAdd';
+import FiltersBar from 'src/shared/components/FiltersBar/FiltersBar';
+import AppSelect from 'src/shared/components/AppSelect/AppSelect';
+import AppMultiSelectWithAll from 'src/shared/components/AppMultiSelectWithAll/AppMultiSelectWithAll';
+import { DEFAULT_PERIOD_OPTIONS } from 'src/shared/constants';
+import { CATEGORY_OPTIONS, CategoryValues } from 'src/modules/TransactionsModule/constants';
 
 import './transactions-module.scss';
 
@@ -12,7 +16,18 @@ function TransactionsModule() {
         <h2 className="tp-reset tp-18-20-600 transactions-module__title">Транзакции</h2>
         <TransactionsAdd />
       </Flex>
-      <TransactionsFilters className="transactions-module__filters" />
+      <FiltersBar className="transactions-module__filters">
+        <AppMultiSelectWithAll
+          allValue={CategoryValues.All}
+          defaultValues={[CategoryValues.All]}
+          selectOptions={CATEGORY_OPTIONS}
+        />
+        <AppSelect
+          size="large"
+          options={DEFAULT_PERIOD_OPTIONS}
+          defaultValue="PERIOD_CURRENT_YEAR"
+        />
+      </FiltersBar>
       <TransactionsTable />
     </div>
   );

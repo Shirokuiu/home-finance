@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 
 import DashboardPage from 'src/pages/DashboardPage/DashboardPage';
-import { PageRoutes } from 'src/shared/constants/routes';
+import { PageRoutes } from 'src/shared/constants';
 import WrappedSvgSprite from 'src/shared/hocks/WrappedSvgSprite/WrappedSvgSprite';
 import RootPage from 'src/pages/RootPage/RootPage';
 import { lazy, Suspense } from 'react';

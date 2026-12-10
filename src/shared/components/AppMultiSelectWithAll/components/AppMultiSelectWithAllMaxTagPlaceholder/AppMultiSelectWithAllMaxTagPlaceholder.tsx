@@ -1,7 +1,7 @@
 import type { DisplayValueType } from '@rc-component/select/lib/interface';
 import { useMemo } from 'react';
 
-import './AppCategorySelectMaxTagPlaceholder.scss';
+import './AppMultiSelectWithAllMaxTagPlaceholder.scss';
 
 function AppCategorySelectMaxTagPlaceholder({
   omittedValues,
@@ -14,12 +14,12 @@ function AppCategorySelectMaxTagPlaceholder({
   );
 
   return (
-    <span className="app-category-select-max-tag-placeholder__option-omitted">
-      <span className="app-category-select-max-tag-placeholder__option-omitted-text">
+    <span className="app-multi-select-with-all-max-tag-placeholder__option-omitted">
+      <span className="app-multi-select-with-all-max-tag-placeholder__option-omitted-text">
         {omittedLabels}
       </span>
       {omittedValues.length > 1 ? (
-        <span className="app-category-select-max-tag-placeholder__option-omitted-count">
+        <span className="app-multi-select-with-all-max-tag-placeholder__option-omitted-count">
           +{omittedValues.length}
         </span>
       ) : null}

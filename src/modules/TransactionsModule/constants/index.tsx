@@ -42,33 +42,33 @@ export const CATEGORY_TABLE_OPTIONS: SelectProps['options'] = [
   },
 ] as const;
 
-export const PERIOD_OPTIONS: SelectProps['options'] = [
+export const CategoryValues = {
+  All: 'CATEGORIES_ALL',
+  Food: 'CATEGORIES_FOOD',
+  Fun: 'CATEGORIES_FUN',
+  Utilities: 'CATEGORIES_UTILITIES',
+  Test: 'CATEGORIES_TEST',
+} as const;
+
+export const CATEGORY_OPTIONS: SelectProps['options'] = [
   {
-    label: 'С начала года',
-    value: 'PERIOD_CURRENT_YEAR',
+    label: 'Все категории',
+    value: CategoryValues.All,
   },
   {
-    label: 'За последние 7 дней',
-    value: 'PERIOD_7DAYS',
+    label: 'Еда',
+    value: CategoryValues.Food,
   },
   {
-    label: 'За последний месяц',
-    value: 'PERIOD_MONTH',
+    label: 'Развлечения',
+    value: CategoryValues.Fun,
   },
   {
-    label: 'За последние 3 месяца',
-    value: 'PERIOD_3MONTH',
+    label: 'Квартплата',
+    value: CategoryValues.Utilities,
   },
   {
-    label: 'За последние пол года',
-    value: 'PERIOD_6MONTH',
-  },
-  {
-    label: 'За последний год',
-    value: 'PERIOD_YEAR',
-  },
-  {
-    label: 'За все время',
-    value: 'PERIOD_ALL',
+    label: 'Очень длинная категория Очень длинная категория Очень длинная категория',
+    value: CategoryValues.Test,
   },
 ] as const;

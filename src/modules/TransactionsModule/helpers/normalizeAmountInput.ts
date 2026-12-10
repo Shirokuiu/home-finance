@@ -1,7 +1,7 @@
 import { type TransactionDataTypeAmount } from 'src/shared/components/AppTable/types';
 import { AmountRegex, SIGN_CAPTURE_GROUP_INDEX } from 'src/modules/TransactionsModule/constants';
 import { isAmountSign } from 'src/modules/TransactionsModule/helpers/isAmountSign';
-import { TransactionAmountType } from 'src/shared/types/transactions';
+import { TransactionAmountType } from 'src/shared/constants';
 
 export const normalizeAmountInput = ({
   input,

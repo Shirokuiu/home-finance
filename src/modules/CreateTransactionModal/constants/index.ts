@@ -1,5 +1,5 @@
 import type { SelectProps } from 'antd';
-import { TransactionAmountType } from 'src/shared/types/transactions';
+import { TransactionAmountType } from 'src/shared/constants';
 
 export const CATEGORY_OPTIONS: SelectProps['options'] = [
   {
