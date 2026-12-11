@@ -39,15 +39,7 @@ function CategoriesModule() {
             <h3 className="categories-module__group-title tp-reset tp-18-20-600">{title}</h3>
             <div className="categories-module__cards">
               {EXAMPLE_CATEGORY_CARDS.filter((category) => category.type === type).map(
-                ({
-                  Icon,
-                  name,
-                  amount,
-                  targetAmount,
-                  transactionCount,
-                  nextPayment,
-                  incomePayments,
-                }) => (
+                ({ name, amount, targetAmount, transactionCount, nextPayment, incomePayments }) => (
                   <CategoryCardModule
                     key={name}
                     name={name}
@@ -57,7 +49,6 @@ function CategoriesModule() {
                     transactionCount={transactionCount}
                     nextPayment={nextPayment}
                     incomePayments={incomePayments}
-                    icon={<Icon />}
                   />
                 ),
               )}

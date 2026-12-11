@@ -1,9 +1,8 @@
 import { EllipsisOutlined } from '@ant-design/icons';
 import { Button, Dropdown } from 'antd';
-import { HomeIcon, WalletIcon } from 'src/assets/img';
+import { CATEGORY_CARD_DEFAULT_ICONS } from 'src/modules/CategoryCard/constants';
 import { createCategoryCardMenuItems } from 'src/modules/CategoryCard/helpers';
 import type { CategoryCardHeaderProps } from 'src/modules/CategoryCard/types/types';
-import { TransactionAmountType } from 'src/shared/constants';
 
 function CategoryCardHeader({
   name,
@@ -14,12 +13,13 @@ function CategoryCardHeader({
   onDuplicate,
   onDelete,
 }: CategoryCardHeaderProps) {
+  const DefaultIcon = CATEGORY_CARD_DEFAULT_ICONS[type];
   const items = createCategoryCardMenuItems({ onEdit, onDuplicate, onDelete });
 
   return (
     <header className="category-card-module__header">
       <span className="category-card-module__icon" aria-hidden="true">
-        {icon ?? (type === TransactionAmountType.Expense ? <HomeIcon /> : <WalletIcon />)}
+        {icon ?? <DefaultIcon />}
       </span>
       <div className="category-card-module__heading">
         <h3 className="category-card-module__title">{name}</h3>
