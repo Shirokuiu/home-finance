@@ -2,7 +2,7 @@ import {
   type AppTableEditableProps,
   type TransactionDataType,
 } from 'src/shared/components/AppTable/types';
-import { TransactionAmountType } from 'src/shared/types/transactions';
+import { TransactionAmountType } from 'src/shared/constants';
 
 export const getAmountEditValue: AppTableEditableProps<TransactionDataType>['getEditValue'] = (
   record,

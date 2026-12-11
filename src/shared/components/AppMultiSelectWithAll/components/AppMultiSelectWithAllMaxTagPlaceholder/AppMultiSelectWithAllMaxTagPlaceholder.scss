@@ -1,23 +1,4 @@
-.transactions-filters {
-  &__autocomplete-wrap {
-    width: 100%;
-    max-width: 540px;
-  }
-
-  &__options {
-    flex-grow: 1;
-    min-width: 0;
-  }
-
-  &__option-select {
-    flex: 1 1 0;
-    min-width: 0;
-
-    .ant-select-content {
-      flex-wrap: nowrap;
-    }
-  }
-
+.app-multi-select-with-all-max-tag-placeholder {
   &__option-omitted {
     display: flex;
     align-items: center;

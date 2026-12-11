@@ -1,6 +1,6 @@
 import CenterLayout from 'src/shared/layouts/CenterLayout/CenterLayout';
 import { NavLink } from 'react-router-dom';
-import { PageRoutes } from 'src/shared/constants/routes';
+import { PageRoutes } from 'src/shared/constants';
 import { getNavItemClassName } from 'src/modules/MainHeaderModule/helpers';
 
 import './main-header.scss';

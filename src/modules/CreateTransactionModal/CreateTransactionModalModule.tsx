@@ -6,7 +6,7 @@ import {
   CATEGORY_OPTIONS,
   TRANSACTION_TYPE_OPTIONS,
 } from 'src/modules/CreateTransactionModal/constants';
-import { TransactionAmountType } from 'src/shared/types/transactions';
+import { TransactionAmountType } from 'src/shared/constants';
 import dayjs from 'dayjs';
 import 'dayjs/locale/ru';
 import { formatAmountValue, parseAmountValue } from 'src/modules/CreateTransactionModal/helpers';
@@ -27,15 +27,7 @@ function CreateTransactionModalModule({
     <AppModal
       open={open}
       onCancel={onCancel}
-      footer={
-        <CreateTransactionModalFooter
-          onCancel={onCancel}
-          onOk={onOk}
-          onOkAndAddNew={() => {
-            onOk?.();
-          }}
-        />
-      }
+      footer={<CreateTransactionModalFooter onCancel={onCancel} onOk={onOk} onOkAndAddNew={onOk} />}
       title="Новая транзакция"
     >
       <Form layout="vertical">

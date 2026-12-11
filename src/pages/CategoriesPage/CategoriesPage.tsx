@@ -1,5 +1,11 @@
+import CategoriesModule from 'src/modules/CategoriesModule/CategoriesModule';
+
 function CategoriesPage() {
-  return <h1>CategoriesPage</h1>;
+  return (
+    <div className="categories-page">
+      <CategoriesModule />
+    </div>
+  );
 }
 
 export default CategoriesPage;

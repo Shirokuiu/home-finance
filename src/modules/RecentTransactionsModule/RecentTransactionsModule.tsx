@@ -1,10 +1,9 @@
 import { Flex, type TableProps } from 'antd';
 import { NavLink } from 'react-router-dom';
-import { PageRoutes } from 'src/shared/constants/routes';
+import { PageRoutes, TransactionAmountType } from 'src/shared/constants';
 import { DEFAULT_TRANSACTION_COLUMNS } from 'src/shared/components/AppTable/constants';
 import { type TransactionDataType } from 'src/shared/components/AppTable/types';
 import { AppTable } from 'src/shared/components/AppTable';
-import { TransactionAmountType } from 'src/shared/types/transactions';
 
 import './recent-transaction-module.scss';
 
@@ -33,7 +32,7 @@ const mockDataSource: TableProps<TransactionDataType>['dataSource'] = [
 
 function RecentTransactionsModule() {
   return (
-    <div className="recent-transaction-module">
+    <div className="recent-transaction-module layout-panel">
       <Flex justify="space-between">
         <h2 className="tp-reset tp-18-20-600 recent-transaction-module__title">
           Последние операции
