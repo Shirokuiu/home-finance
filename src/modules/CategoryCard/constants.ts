@@ -1,4 +1,4 @@
-import { LandmarkIcon, ReceiptIcon, WalletIcon } from 'src/assets/img';
+import { PercentIcon, ReceiptIcon, WalletIcon } from 'src/assets/img';
 import { TransactionAmountType } from 'src/shared/constants';
 
 export const REMAINING_BUDGET_WARNING_THRESHOLD = 50;
@@ -11,7 +11,7 @@ export const CATEGORY_CARD_PROGRESS_SIZE = ['100%', 8] as const satisfies [strin
 export const CATEGORY_CARD_DEFAULT_ICONS = {
   [TransactionAmountType.Expense]: ReceiptIcon,
   [TransactionAmountType.Income]: WalletIcon,
-  [TransactionAmountType.Credit]: LandmarkIcon,
+  [TransactionAmountType.Credit]: PercentIcon,
 } as const;
 
 export const CATEGORY_CARD_VARIANTS = {
