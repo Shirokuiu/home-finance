@@ -1,5 +1,6 @@
 import { CalendarOutlined, ProfileOutlined, WalletOutlined } from '@ant-design/icons';
-import { PAYMENT_DATE_FORMATTER, RUB_FORMATTER } from 'src/modules/CategoryCard/constants';
+import CategoryCardPaymentDate from 'src/modules/CategoryCard/components/CategoryCardPaymentDate';
+import { RUB_FORMATTER } from 'src/modules/CategoryCard/constants';
 import type { CategoryCardStatsProps } from 'src/modules/CategoryCard/types/types';
 import { TransactionAmountType } from 'src/shared/constants';
 
@@ -40,12 +41,11 @@ function CategoryCardStats({
           <div className="category-card-module__stat">
             <CalendarOutlined aria-hidden="true" />
             <dt>
-              Платёж{' '}
-              <time dateTime={nextPayment.date}>
-                {PAYMENT_DATE_FORMATTER.format(new Date(nextPayment.date))}
-              </time>
+              Платёж <CategoryCardPaymentDate date={nextPayment.date} day={nextPayment.day} />
             </dt>
-            <dd>{RUB_FORMATTER.format(nextPayment.amount)}</dd>
+            <dd>
+              {nextPayment.amount === undefined ? '—' : RUB_FORMATTER.format(nextPayment.amount)}
+            </dd>
           </div>
         )}
       </dl>
@@ -58,10 +58,8 @@ function CategoryCardStats({
 
   return (
     <dl className="category-card-module__stats">
-      {incomePayments.map(({ label, date, amount: paymentAmount }) => {
-        const paymentDate = (
-          <time dateTime={date}>{PAYMENT_DATE_FORMATTER.format(new Date(date))}</time>
-        );
+      {incomePayments.map(({ label, date, day, amount: paymentAmount }) => {
+        const paymentDate = <CategoryCardPaymentDate date={date} day={day} />;
         const hasAmount = paymentAmount !== undefined;
 
         return (

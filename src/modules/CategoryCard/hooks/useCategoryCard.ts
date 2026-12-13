@@ -20,7 +20,7 @@ export const useCategoryCard = ({
   const isCredit = type === TransactionAmountType.Credit;
   const variant = CATEGORY_CARD_VARIANTS[type];
   const amountPercent =
-    targetAmount > ZERO_AMOUNT
+    targetAmount !== undefined && targetAmount > ZERO_AMOUNT
       ? (amount * FULL_PERCENT) / targetAmount
       : Number(amount > ZERO_AMOUNT) * FULL_PERCENT;
   const remainingPercent = Math.min(
@@ -29,14 +29,19 @@ export const useCategoryCard = ({
   );
   const percent = isExpense ? remainingPercent : Math.round(amountPercent);
   const progress = Math.min(FULL_PERCENT, Math.max(MIN_PERCENT, percent));
-  const average = transactionCount > EMPTY_TRANSACTION_COUNT ? amount / transactionCount : ZERO_AMOUNT;
+  const average =
+    transactionCount > EMPTY_TRANSACTION_COUNT ? amount / transactionCount : ZERO_AMOUNT;
   let tone: typeof variant.tone | 'yellow' | 'red' = variant.tone;
 
-  if (isExpense && remainingPercent < REMAINING_BUDGET_WARNING_THRESHOLD) {
+  if (
+    isExpense &&
+    targetAmount !== undefined &&
+    remainingPercent < REMAINING_BUDGET_WARNING_THRESHOLD
+  ) {
     tone = 'yellow';
   }
 
-  if (isExpense && amount > targetAmount) {
+  if (isExpense && targetAmount !== undefined && amount > targetAmount) {
     tone = 'red';
   }
 
@@ -48,9 +53,11 @@ export const useCategoryCard = ({
     percent,
     progress,
     formattedAmount: RUB_FORMATTER.format(amount),
-    formattedTarget: RUB_FORMATTER.format(targetAmount),
+    formattedTarget: targetAmount === undefined ? undefined : RUB_FORMATTER.format(targetAmount),
     formattedAverage: RUB_FORMATTER.format(average),
-    formattedDebt: RUB_FORMATTER.format(Math.max(ZERO_AMOUNT, targetAmount - amount)),
+    formattedDebt: RUB_FORMATTER.format(
+      Math.max(ZERO_AMOUNT, (targetAmount ?? ZERO_AMOUNT) - amount),
+    ),
     formattedTransactionCount: transactionCount.toLocaleString('ru-RU'),
   };
 };

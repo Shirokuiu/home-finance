@@ -6,20 +6,23 @@ import { DEFAULT_PERIOD_OPTIONS, PeriodOptionsValues } from 'src/shared/constant
 import AppSelect from 'src/shared/components/AppSelect/AppSelect';
 import CategoryCardModule from 'src/modules/CategoryCard/CategoryCardModule';
 import {
-  CATEGORY_GROUPS,
   CATEGORY_TRANSACTION_AMOUNT_TYPE_ALL,
-  EXAMPLE_CATEGORY_CARDS,
   TRANSACTION_TYPE_OPTIONS,
 } from 'src/modules/CategoriesModule/constants';
+
+import { useCategoriesModule } from 'src/modules/CategoriesModule/hooks/useCategoriesModule';
+import { CategoryFormModule } from 'src/modules/CategoryFormModule';
 
 import './CategoriesModule.scss';
 
 function CategoriesModule() {
+  const { groups, session, openCreateForm, closeForm, saveCategory } = useCategoriesModule();
+
   return (
     <div className="categories-module layout-panel">
       <Flex justify="space-between" className="categories-module__title">
         <h2 className="tp-reset tp-18-20-600">Категории</h2>
-        <CategoriesAdd />
+        <CategoriesAdd onClick={openCreateForm} />
       </Flex>
       <FiltersBar className="categories-module__filters">
         <AppMultiSelectWithAll
@@ -34,14 +37,23 @@ function CategoriesModule() {
         />
       </FiltersBar>
       <div className="categories-module__groups">
-        {CATEGORY_GROUPS.map(({ type, title }) => (
+        {groups.map(({ type, title, cards }) => (
           <section className="categories-module__group" key={type}>
             <h3 className="categories-module__group-title tp-reset tp-18-20-600">{title}</h3>
             <div className="categories-module__cards">
-              {EXAMPLE_CATEGORY_CARDS.filter((category) => category.type === type).map(
-                ({ name, amount, targetAmount, transactionCount, nextPayment, incomePayments }) => (
+              {cards.map(
+                ({
+                  id,
+                  name,
+                  amount,
+                  targetAmount,
+                  transactionCount,
+                  incomePayments,
+                  nextPayment,
+                  onEdit,
+                }) => (
                   <CategoryCardModule
-                    key={name}
+                    key={id}
                     name={name}
                     type={type}
                     amount={amount}
@@ -49,6 +61,7 @@ function CategoriesModule() {
                     transactionCount={transactionCount}
                     nextPayment={nextPayment}
                     incomePayments={incomePayments}
+                    onEdit={onEdit}
                   />
                 ),
               )}
@@ -56,6 +69,7 @@ function CategoriesModule() {
           </section>
         ))}
       </div>
+      <CategoryFormModule session={session} onClose={closeForm} onSave={saveCategory} />
     </div>
   );
 }

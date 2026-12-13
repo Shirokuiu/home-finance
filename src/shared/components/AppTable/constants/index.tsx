@@ -13,11 +13,13 @@ import { TransactionAmountType } from 'src/shared/constants';
 export const AmountTypeColorMap = {
   [TransactionAmountType.Income]: 'tp-color-green-500',
   [TransactionAmountType.Expense]: 'tp-color-red-500',
+  [TransactionAmountType.Credit]: '',
 } as const;
 
 export const AmountTypeSignMap = {
   [TransactionAmountType.Income]: '+',
   [TransactionAmountType.Expense]: '-',
+  [TransactionAmountType.Credit]: '',
 } as const;
 
 export const AppTableTransactionCategoryColumn: AppTableColumn<TransactionDataType> = {
