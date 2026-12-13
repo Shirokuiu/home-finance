@@ -21,8 +21,55 @@
   --tp-color-green-500: #006C49;
   --tp-color-red-500: #f1416c;
 
+  // category card
+  --category-card-muted: #526579;
+  --category-card-income-badge-bg: #e0f4eb;
+  --category-card-income-badge-fg: #087349;
+  --category-card-expense-badge-bg: #ffe8ec;
+  --category-card-expense-badge-fg: #ad3452;
+
   // box-shadow
   --theme-shadow-primary: 0 0 30px 0 rgb(82 63 105 / 5%);
+}
+
+.category-card-module[data-tone='green'] {
+  --category-card-surface: #e6f8ef;
+  --category-card-track: #cce8dc;
+  --category-card-icon-bg: #a1edcc;
+  --category-card-icon-fg: #087553;
+  --category-card-accent: #34cc8a;
+}
+
+.category-card-module[data-tone='yellow'] {
+  --category-card-surface: #fff7e2;
+  --category-card-track: #f3e5b7;
+  --category-card-icon-bg: #ffe49a;
+  --category-card-icon-fg: #855200;
+  --category-card-accent: #e8ad29;
+}
+
+.category-card-module[data-tone='red'] {
+  --category-card-surface: #fff0f1;
+  --category-card-track: #f4d6db;
+  --category-card-icon-bg: #ffc2cb;
+  --category-card-icon-fg: #a51f42;
+  --category-card-accent: #eb6079;
+}
+
+.category-card-module[data-tone='purple'] {
+  --category-card-surface: #f3efff;
+  --category-card-track: #e6ddfa;
+  --category-card-icon-bg: #ccb8ff;
+  --category-card-icon-fg: #5a37bf;
+  --category-card-accent: #916cf7;
+}
+
+.category-card-module[data-tone='blue'] {
+  --category-card-surface: #eef6ff;
+  --category-card-track: #d3e6fb;
+  --category-card-icon-bg: #bddcff;
+  --category-card-icon-fg: #235a99;
+  --category-card-accent: #5299e7;
 }
 
 [data-theme='dark'] { // stylelint-disable-line

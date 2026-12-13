@@ -1,0 +1,44 @@
+.category-form-modal.ant-modal {
+  top: max(16px, calc((100svh - var(--category-form-modal-reference-height)) / 2));
+}
+
+.category-form {
+  input::placeholder,
+  textarea::placeholder {
+    font-size: var(--category-form-placeholder-font-size);
+  }
+
+  &__subtitle {
+    margin: 0 0 16px;
+    color: var(--theme-tp-color-tertiary);
+  }
+
+  &__fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__section-title.tp-reset {
+    width: 100%;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--theme-bg-tertiary);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+
+    @media (width <= 520px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__control.ant-input-number,
+  &__control.ant-select {
+    width: 100%;
+  }
+}

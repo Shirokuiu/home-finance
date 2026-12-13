@@ -7,7 +7,7 @@ function CreateTransactionModalFooter({
   onOkAndAddNew,
 }: Readonly<{
   onOk?: ModalProps['onOk'];
-  onOkAndAddNew?: () => void;
+  onOkAndAddNew?: ModalProps['onOk'];
   onCancel?: ModalProps['onCancel'];
 }>) {
   return (
