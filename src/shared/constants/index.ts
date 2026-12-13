@@ -12,6 +12,11 @@ export const TransactionAmountType = {
   Credit: 'CREDIT',
 } as const;
 
+export const MONTH_END_PAYMENT_OPTION = {
+  label: 'Последний день месяца',
+  value: 'month-end',
+} as const;
+
 export const PeriodOptionsValues = {
   CurrentYear: 'PERIOD_CURRENT_YEAR',
   '7Days': 'PERIOD_7DAYS',

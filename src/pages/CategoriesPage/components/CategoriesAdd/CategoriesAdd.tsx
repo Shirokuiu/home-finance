@@ -1,18 +1,14 @@
 import { PlusOutlined } from '@ant-design/icons';
 import { AppButton } from 'src/shared/components/AppButton';
-import { useAppModal } from 'src/shared/components/AppModal';
+import type { CategoriesAddProps } from 'src/pages/CategoriesPage/components/CategoriesAdd/types/types';
 
-function CategoriesAdd() {
-  const { showModal } = useAppModal();
-
+function CategoriesAdd({ onClick }: CategoriesAddProps) {
   return (
     <AppButton
       color="primary"
-      icon={<PlusOutlined />}
+      icon={<PlusOutlined aria-hidden="true" />}
       size="large"
-      onClick={() => {
-        showModal();
-      }}
+      onClick={onClick}
     >
       Добавить
     </AppButton>
