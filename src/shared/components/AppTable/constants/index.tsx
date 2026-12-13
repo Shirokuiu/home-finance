@@ -22,29 +22,29 @@ export const AmountTypeSignMap = {
   [TransactionAmountType.Credit]: '',
 } as const;
 
-export const AppTableTransactionCategoryColumn: AppTableColumn<TransactionDataType> = {
+export const AppTableTransactionCategoryColumn = {
   key: 'category',
   title: 'Категория',
   dataIndex: 'category',
-} as const;
+} as const satisfies AppTableColumn<TransactionDataType>;
 
-export const AppTableTransactionDescriptionColumn: AppTableColumn<TransactionDataType> = {
+export const AppTableTransactionDescriptionColumn = {
   key: 'description',
   title: 'Описание',
   dataIndex: 'description',
-} as const;
+} as const satisfies AppTableColumn<TransactionDataType>;
 
-export const AppTableTransactionAmountColumn: AppTableColumn<TransactionDataType> = {
+export const AppTableTransactionAmountColumn = {
   key: 'amount',
   title: 'Сумма',
   dataIndex: 'amount',
-} as const;
+} as const satisfies AppTableColumn<TransactionDataType>;
 
-export const AppTableTransactionDateColumn: AppTableColumn<TransactionDataType> = {
+export const AppTableTransactionDateColumn = {
   key: 'date',
   title: 'Дата',
   dataIndex: 'date',
-} as const;
+} as const satisfies AppTableColumn<TransactionDataType>;
 
 export const DEFAULT_TRANSACTION_COLUMNS: AppTableColumn<TransactionDataType>[] = [
   { ...AppTableTransactionCategoryColumn, render: renderDefaultCategoryColumn },

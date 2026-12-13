@@ -4,10 +4,13 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { Provider } from 'react-redux';
 import { describe, expect, it } from 'vitest';
 import CategoriesModule from 'src/modules/CategoriesModule/CategoriesModule';
+import { transactionsSlice } from 'src/store/slices/transactionsSlice/transactionsSlice';
 import { categoriesSlice } from 'src/store/slices/categoriesSlice/categoriesSlice';
 
 const renderCategories = () => {
-  const store = configureStore({ reducer: { categories: categoriesSlice.reducer } });
+  const store = configureStore({
+    reducer: { categories: categoriesSlice.reducer, transactions: transactionsSlice.reducer },
+  });
 
   render(
     <Provider store={store}>
@@ -136,7 +139,9 @@ describe('Форма категорий', { timeout: 15000 }, () => {
       fireEvent.keyDown(paymentDay, { key: 'ArrowUp', keyCode: 38 });
       fireEvent.keyDown(paymentDay, { key: 'Enter', keyCode: 13 });
     } else {
-      fireEvent.click(await screen.findByText('1', { selector: '.ant-select-item-option-content' }));
+      fireEvent.click(
+        await screen.findByText('1', { selector: '.ant-select-item-option-content' }),
+      );
     }
 
     fireEvent.click(dialog.getByRole('button', { name: 'Создать категорию' }));

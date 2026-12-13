@@ -4,17 +4,27 @@ import { DefaultEditableComponents } from 'src/shared/components/AppTable/consta
 import type { AppTableProps } from 'src/shared/components/AppTable/types';
 import type { Key } from 'react';
 
-function AppTable<T extends { key: Key }>({ dataSource, columns }: AppTableProps<T>) {
+function AppTable<T extends { key: Key }>({
+  dataSource,
+  columns,
+  editable = true,
+  onRowSave,
+  scroll,
+  locale,
+}: AppTableProps<T>) {
   const { dataSource: editableDataSource, editableColumns } = useEditableTable({
-    initialDataSource: dataSource,
-    columns,
+    initialDataSource: editable && !onRowSave ? dataSource : undefined,
+    columns: editable ? columns : undefined,
+    onRowSave,
   });
 
   return (
     <Table
-      columns={editableColumns}
-      dataSource={editableDataSource}
-      components={DefaultEditableComponents}
+      columns={editable ? editableColumns : columns}
+      dataSource={editable && !onRowSave ? editableDataSource : dataSource}
+      components={editable ? DefaultEditableComponents : undefined}
+      scroll={scroll}
+      locale={locale}
       pagination={false}
     />
   );

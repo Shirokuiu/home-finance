@@ -5,11 +5,15 @@ import FiltersBar from 'src/shared/components/FiltersBar/FiltersBar';
 import AppSelect from 'src/shared/components/AppSelect/AppSelect';
 import AppMultiSelectWithAll from 'src/shared/components/AppMultiSelectWithAll/AppMultiSelectWithAll';
 import { DEFAULT_PERIOD_OPTIONS } from 'src/shared/constants';
-import { CATEGORY_OPTIONS, CategoryValues } from 'src/modules/TransactionsModule/constants';
+import { ALL_TRANSACTION_CATEGORIES } from 'src/modules/TransactionsModule/constants';
+
+import { useTransactionCategoryFilters } from 'src/modules/TransactionsModule/hooks/useTransactionCategoryFilters';
 
 import './transactions-module.scss';
 
 function TransactionsModule() {
+  const categoryOptions = useTransactionCategoryFilters();
+
   return (
     <div className="transactions-module layout-panel">
       <Flex justify="space-between" className="transactions-module__row-top">
@@ -18,9 +22,9 @@ function TransactionsModule() {
       </Flex>
       <FiltersBar className="transactions-module__filters">
         <AppMultiSelectWithAll
-          allValue={CategoryValues.All}
-          defaultValues={[CategoryValues.All]}
-          selectOptions={CATEGORY_OPTIONS}
+          allValue={ALL_TRANSACTION_CATEGORIES}
+          defaultValues={[ALL_TRANSACTION_CATEGORIES]}
+          selectOptions={categoryOptions}
         />
         <AppSelect
           size="large"

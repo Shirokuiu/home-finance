@@ -1,10 +1,76 @@
-.create-transaction-modal {
-  &__form-item {
-    flex: 1 1 0;
-    min-width: 0;
+.create-transaction-modal.ant-modal {
+  top: 24px;
+}
 
-    .ant-input-number {
-      width: 100%;
+.create-transaction-modal {
+  &__mode {
+    margin-bottom: 20px;
+
+    .ant-segmented-item {
+      min-width: 0;
+    }
+
+    .ant-segmented-item-label {
+      white-space: normal;
+    }
+  }
+
+  &__row,
+  &__bulk-controls {
+    display: grid;
+    align-items: end;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__bulk-controls {
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 2fr);
+  }
+
+  &__control.ant-picker,
+  &__control.ant-input-number,
+  &__control.ant-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  &__bulk-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+
+    dt {
+      color: var(--theme-tp-color-tertiary);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  &__error {
+    display: block;
+    margin-top: 4px;
+    color: var(--tp-color-red-500);
+    font-size: 12px;
+  }
+
+  @media (width <= 560px) {
+    &__row,
+    &__bulk-controls {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
     }
   }
 }

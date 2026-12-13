@@ -1,0 +1,146 @@
+import { ConfigProvider } from 'antd';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import dayjs from 'dayjs';
+import { Provider } from 'react-redux';
+import { describe, expect, it } from 'vitest';
+import TransactionsModule from 'src/modules/TransactionsModule/TransactionsModule';
+import { createMockStore } from 'src/testConfig';
+
+const renderTransactions = async () => {
+  const store = createMockStore();
+  const originalCount = store.getState().transactions.length;
+  render(
+    <Provider store={store}>
+      <ConfigProvider theme={{ token: { motion: false } }}>
+        <TransactionsModule />
+      </ConfigProvider>
+    </Provider>,
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Добавить' }));
+  const dialog = within(await screen.findByRole('dialog'));
+
+  return { store, originalCount, dialog };
+};
+
+const selectOption = async ({ input, value }: { input: HTMLElement; value: string }) => {
+  fireEvent.keyDown(input, { key: 'ArrowDown', keyCode: 40 });
+  fireEvent.click(
+    await screen.findByText(value, {
+      selector: [
+        '.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option-content',
+        '.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option-content > div',
+      ].join(', '),
+    }),
+  );
+};
+
+describe('Добавление транзакций', { timeout: 25000 }, () => {
+  it('сохраняет покупку с копейками и оставляет реквизиты для следующей операции', async () => {
+    const { store, originalCount, dialog } = await renderTransactions();
+    await selectOption({ input: dialog.getByLabelText('Категория'), value: 'Продукты' });
+    await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Ozon — кредитная карта' });
+    expect(dialog.getByLabelText('Тип')).toHaveValue('Расход');
+    const amount = dialog.getByLabelText('Сумма, ₽');
+    fireEvent.change(amount, { target: { value: '120,05' } });
+    fireEvent.change(dialog.getByLabelText('Описание'), { target: { value: 'Первая покупка' } });
+    fireEvent.keyDown(amount, { key: 'Enter' });
+
+    await waitFor(() => expect(store.getState().transactions).toHaveLength(originalCount + 1));
+    expect(store.getState().transactions[0]).toMatchObject({
+      categoryId: 'groceries',
+      accountId: 'ozon-credit',
+      type: 'EXPENSE',
+      amountKopecks: 12005,
+      description: 'Первая покупка',
+    });
+    expect(await screen.findByText('Первая покупка')).toBeInTheDocument();
+    expect(dialog.getByLabelText('Тип')).toHaveValue('Расход');
+    expect(dialog.getByText('Ozon — кредитная карта')).toBeInTheDocument();
+    expect(dialog.getByLabelText('Описание')).toHaveValue('');
+    expect(amount).toHaveValue('');
+    expect(amount).toHaveFocus();
+  });
+
+  it('добавляет строку по Enter и сохраняет пакет только после исправления ошибок', async () => {
+    const { store, originalCount, dialog } = await renderTransactions();
+    fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
+    await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Наличные' });
+    await selectOption({
+      input: dialog.getAllByLabelText('Категория строки')[0],
+      value: 'Продукты',
+    });
+    fireEvent.change(dialog.getAllByLabelText('Сумма строки, ₽')[0], {
+      target: { value: '100.25' },
+    });
+    fireEvent.keyDown(dialog.getAllByLabelText('Дата строки')[0], { key: 'Enter' });
+    await waitFor(() => expect(dialog.getAllByLabelText('Категория строки')).toHaveLength(2));
+    expect(dialog.getAllByLabelText('Категория строки')[1]).toHaveFocus();
+
+    fireEvent.change(dialog.getAllByLabelText('Описание строки')[1], {
+      target: { value: 'Доход из пакета' },
+    });
+    fireEvent.click(dialog.getByRole('button', { name: 'Сохранить все (1)' }));
+    expect(await dialog.findByText('Введите сумму')).toBeInTheDocument();
+    expect(store.getState().transactions).toHaveLength(originalCount);
+
+    await selectOption({
+      input: dialog.getAllByLabelText('Категория строки')[1],
+      value: 'Зарплата',
+    });
+    fireEvent.change(dialog.getAllByLabelText('Сумма строки, ₽')[1], {
+      target: { value: '200,75' },
+    });
+    expect(await dialog.findByRole('button', { name: 'Сохранить все (2)' })).toBeInTheDocument();
+    fireEvent.click(dialog.getByRole('button', { name: 'Добавить строку' }));
+    expect(dialog.getAllByLabelText('Категория строки')).toHaveLength(3);
+    const secondAmount = dialog.getAllByLabelText('Сумма строки, ₽')[1];
+    act(() => secondAmount.focus());
+    fireEvent.keyDown(secondAmount, {
+      key: 'Enter',
+      ctrlKey: true,
+    });
+
+    await waitFor(() => expect(store.getState().transactions).toHaveLength(originalCount + 2));
+    expect(store.getState().transactions.slice(0, 2)).toMatchObject([
+      { accountId: 'cash', amountKopecks: 10025, type: 'EXPENSE' },
+      { accountId: 'cash', amountKopecks: 20075, type: 'INCOME' },
+    ]);
+    expect(await screen.findByText('Доход из пакета')).toBeInTheDocument();
+  });
+
+  it('сохраняет черновики при переключении режима и запрашивает подтверждение закрытия', async () => {
+    const { dialog } = await renderTransactions();
+    fireEvent.change(dialog.getByLabelText('Описание'), { target: { value: 'Черновик' } });
+    fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
+    fireEvent.change(dialog.getByLabelText('Описание строки'), { target: { value: 'Пакет' } });
+    fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));
+    expect(dialog.getByLabelText('Описание')).toHaveValue('Черновик');
+    fireEvent.click(dialog.getByRole('button', { name: 'Отмена' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Продолжить ввод' }));
+    expect(dialog.getByLabelText('Описание')).toHaveValue('Черновик');
+    fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
+    expect(dialog.getByLabelText('Описание строки')).toHaveValue('Пакет');
+  });
+
+  it('подставляет общую дату только в новые строки и меняет все даты по отдельной кнопке', async () => {
+    const { dialog, store, originalCount } = await renderTransactions();
+    fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
+    const initialDate = dialog.getByLabelText<HTMLInputElement>('Дата строки').value;
+    const today = dayjs();
+    const newDate = today.date(today.date() === 10 ? 11 : 10);
+
+    fireEvent.click(dialog.getByLabelText('Дата для новых строк'));
+    fireEvent.click(await screen.findByTitle(newDate.format('YYYY-MM-DD')));
+    const displayDate = newDate.format('DD.MM.YYYY');
+    expect(dialog.getByLabelText('Дата строки')).toHaveValue(initialDate);
+    fireEvent.click(dialog.getByRole('button', { name: 'Добавить строку' }));
+    expect(dialog.getAllByLabelText('Дата строки')[1]).toHaveValue(displayDate);
+    fireEvent.click(dialog.getByRole('button', { name: 'Применить дату ко всем' }));
+    expect(dialog.getAllByLabelText('Дата строки')[0]).toHaveValue(displayDate);
+
+    fireEvent.click(dialog.getAllByRole('button', { name: 'Удалить строку' })[0]);
+    expect(dialog.getAllByLabelText('Дата строки')).toHaveLength(1);
+    expect(store.getState().transactions).toHaveLength(originalCount);
+  });
+});

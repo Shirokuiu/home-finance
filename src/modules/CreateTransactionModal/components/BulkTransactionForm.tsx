@@ -1,0 +1,69 @@
+import { PlusOutlined } from '@ant-design/icons';
+import { Form } from 'antd';
+import BulkTransactionsSummary from 'src/modules/CreateTransactionModal/components/BulkTransactionsSummary';
+import BulkTransactionsTable from 'src/modules/CreateTransactionModal/components/BulkTransactionsTable';
+import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
+import type { BulkTransactionFormProps } from 'src/modules/CreateTransactionModal/types';
+import { AppButton } from 'src/shared/components/AppButton';
+import { AppSelect } from 'src/shared/components/AppSelect';
+import { ACCOUNT_OPTIONS } from 'src/shared/transactions/constants';
+
+function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactionFormProps) {
+  return (
+    <>
+      <Form component={false} layout="vertical">
+        <div className="create-transaction-modal__bulk-controls">
+          <Form.Item label="Дата для новых строк" htmlFor="bulk-date">
+            <TransactionDateInput
+              id="bulk-date"
+              value={bulk.defaultDate}
+              onChange={bulk.setDefaultDate}
+              onOpenChange={onPopupChange}
+            />
+          </Form.Item>
+          <Form.Item>
+            <AppButton
+              onClick={bulk.applyDateToAll}
+              disabled={!bulk.defaultDate || !bulk.rows.length}
+            >
+              Применить дату ко всем
+            </AppButton>
+          </Form.Item>
+          <Form.Item
+            label="Счёт"
+            htmlFor="bulk-account"
+            required
+            validateStatus={bulk.accountError ? 'error' : undefined}
+            help={bulk.accountError ? bulk.accountErrorMessage : undefined}
+          >
+            <AppSelect
+              id="bulk-account"
+              className="create-transaction-modal__control"
+              value={bulk.accountId}
+              options={ACCOUNT_OPTIONS}
+              onChange={bulk.setAccountId}
+              onOpenChange={onPopupChange}
+            />
+          </Form.Item>
+        </div>
+      </Form>
+      <BulkTransactionsTable
+        categories={categories}
+        accountId={bulk.accountId}
+        rows={bulk.rows}
+        rowErrors={bulk.rowErrors}
+        onChange={bulk.onChange}
+        onRemove={bulk.onRemove}
+        onPopupChange={onPopupChange}
+      />
+      <div className="create-transaction-modal__bulk-footer">
+        <AppButton icon={<PlusOutlined aria-hidden="true" />} onClick={bulk.addRow}>
+          Добавить строку
+        </AppButton>
+        <BulkTransactionsSummary ready={bulk.ready} accountId={bulk.accountId} />
+      </div>
+    </>
+  );
+}
+
+export default BulkTransactionForm;
