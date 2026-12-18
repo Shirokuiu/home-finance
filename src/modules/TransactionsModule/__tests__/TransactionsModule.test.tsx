@@ -41,7 +41,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));
     await selectOption({ input: dialog.getByLabelText('Категория'), value: 'Продукты' });
     await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Ozon — кредитная карта' });
-    expect(dialog.getByLabelText('Тип')).toHaveValue('Расход');
+    expect(dialog.queryByLabelText('Тип')).not.toBeInTheDocument();
     const amount = dialog.getByLabelText('Сумма, ₽');
     fireEvent.change(amount, { target: { value: '120,05' } });
     fireEvent.change(dialog.getByLabelText('Описание'), { target: { value: 'Первая покупка' } });
@@ -56,7 +56,6 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
       description: 'Первая покупка',
     });
     expect(await screen.findByText('Первая покупка')).toBeInTheDocument();
-    expect(dialog.getByLabelText('Тип')).toHaveValue('Расход');
     expect(dialog.getByText('Ozon — кредитная карта')).toBeInTheDocument();
     expect(dialog.getByLabelText('Описание')).toHaveValue('');
     expect(amount).toHaveValue('');

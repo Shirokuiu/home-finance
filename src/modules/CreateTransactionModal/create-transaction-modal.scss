@@ -19,7 +19,7 @@
   &__bulk-controls {
     display: grid;
     align-items: end;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
@@ -81,13 +81,6 @@
 
   @media (width <= 760px) {
     &__bulk-controls {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
-  }
-
-  @media (width <= 560px) {
-    &__row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }

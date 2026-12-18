@@ -1,7 +1,6 @@
 import { Form, Input } from 'antd';
 import TransactionAmountInput from 'src/modules/CreateTransactionModal/components/TransactionAmountInput';
 import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
-import { TRANSACTION_TYPE_LABELS } from 'src/modules/CreateTransactionModal/constants';
 import type { SingleTransactionFormProps } from 'src/modules/CreateTransactionModal/types';
 import { AppSelect } from 'src/shared/components/AppSelect';
 import TransactionCategorySelect from 'src/shared/transactions/components/TransactionCategorySelect';
@@ -15,8 +14,6 @@ function SingleTransactionForm({
   onPopupChange,
   amountRef,
 }: SingleTransactionFormProps) {
-  const type = categories.find(({ id }) => id === draft.categoryId)?.type;
-
   return (
     <Form component={false} layout="vertical">
       <Form.Item
@@ -37,13 +34,6 @@ function SingleTransactionForm({
         />
       </Form.Item>
       <div className="create-transaction-modal__row">
-        <Form.Item label="Тип" htmlFor="transaction-type">
-          <Input
-            id="transaction-type"
-            readOnly
-            value={type ? TRANSACTION_TYPE_LABELS[type] : '—'}
-          />
-        </Form.Item>
         <Form.Item
           label="Сумма, ₽"
           htmlFor="transaction-amount"
@@ -54,7 +44,6 @@ function SingleTransactionForm({
           <TransactionAmountInput
             id="transaction-amount"
             value={draft.amount}
-            type={type}
             error={Boolean(errors.amount)}
             onChange={(amount) => onChange({ amount })}
             inputRef={amountRef}
