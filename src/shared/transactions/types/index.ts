@@ -36,6 +36,7 @@ export type TransactionCategorySelectProps = Readonly<{
 }>;
 
 export type TransactionRowRemoveButtonProps = Readonly<{
+  disabled?: boolean;
   removed?: boolean;
   onClick: () => void;
 }>;

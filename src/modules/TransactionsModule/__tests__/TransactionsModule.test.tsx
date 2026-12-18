@@ -11,7 +11,7 @@ const renderTransactions = async () => {
   const originalCount = store.getState().transactions.length;
   render(
     <Provider store={store}>
-      <ConfigProvider theme={{ token: { motion: false } }}>
+      <ConfigProvider theme={{ zeroRuntime: true, token: { motion: false } }}>
         <TransactionsModule />
       </ConfigProvider>
     </Provider>,
@@ -38,6 +38,7 @@ const selectOption = async ({ input, value }: { input: HTMLElement; value: strin
 describe('Добавление транзакций', { timeout: 25000 }, () => {
   it('сохраняет покупку с копейками и оставляет реквизиты для следующей операции', async () => {
     const { store, originalCount, dialog } = await renderTransactions();
+    fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));
     await selectOption({ input: dialog.getByLabelText('Категория'), value: 'Продукты' });
     await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Ozon — кредитная карта' });
     expect(dialog.getByLabelText('Тип')).toHaveValue('Расход');
@@ -65,7 +66,10 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
   it('добавляет строку по Enter и сохраняет пакет только после исправления ошибок', async () => {
     const { store, originalCount, dialog } = await renderTransactions();
     fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
-    await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Наличные' });
+    expect(dialog.getAllByText('Дебетовая карта')).toHaveLength(2);
+    expect(dialog.getByRole('button', { name: 'Удалить строку' })).toBeDisabled();
+    const defaultAccount = dialog.getByLabelText('Счёт для новых строк');
+    await selectOption({ input: defaultAccount, value: 'Ozon — кредитная карта' });
     await selectOption({
       input: dialog.getAllByLabelText('Категория строки')[0],
       value: 'Продукты',
@@ -73,6 +77,9 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     fireEvent.change(dialog.getAllByLabelText('Сумма строки, ₽')[0], {
       target: { value: '100.25' },
     });
+    expect(dialog.getByRole('button', { name: 'Сохранить все (1)' })).toBeInTheDocument();
+    expect(dialog.getByText('Покупки по кредитным картам').parentElement).toHaveTextContent('0 ₽');
+    fireEvent.click(dialog.getByRole('button', { name: 'Применить счёт ко всем' }));
     fireEvent.keyDown(dialog.getAllByLabelText('Дата строки')[0], { key: 'Enter' });
     await waitFor(() => expect(dialog.getAllByLabelText('Категория строки')).toHaveLength(2));
     expect(dialog.getAllByLabelText('Категория строки')[1]).toHaveFocus();
@@ -91,6 +98,16 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     fireEvent.change(dialog.getAllByLabelText('Сумма строки, ₽')[1], {
       target: { value: '200,75' },
     });
+    expect(await dialog.findByText('Доход нельзя зачислить на кредитный счёт')).toBeInTheDocument();
+    await selectOption({ input: defaultAccount, value: 'Наличные' });
+    expect(dialog.getByText('Доход нельзя зачислить на кредитный счёт')).toBeInTheDocument();
+    fireEvent.click(dialog.getByRole('button', { name: 'Применить счёт ко всем' }));
+    await selectOption({
+      input: dialog.getAllByLabelText('Счёт строки')[0],
+      value: 'Ozon — кредитная карта',
+    });
+    const creditSummary = dialog.getByText('Покупки по кредитным картам').parentElement;
+    expect(creditSummary).toHaveTextContent('100,25 ₽');
     expect(await dialog.findByRole('button', { name: 'Сохранить все (2)' })).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: 'Добавить строку' }));
     expect(dialog.getAllByLabelText('Категория строки')).toHaveLength(3);
@@ -103,7 +120,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
 
     await waitFor(() => expect(store.getState().transactions).toHaveLength(originalCount + 2));
     expect(store.getState().transactions.slice(0, 2)).toMatchObject([
-      { accountId: 'cash', amountKopecks: 10025, type: 'EXPENSE' },
+      { accountId: 'ozon-credit', amountKopecks: 10025, type: 'EXPENSE' },
       { accountId: 'cash', amountKopecks: 20075, type: 'INCOME' },
     ]);
     expect(await screen.findByText('Доход из пакета')).toBeInTheDocument();
@@ -111,6 +128,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
 
   it('сохраняет черновики при переключении режима и запрашивает подтверждение закрытия', async () => {
     const { dialog } = await renderTransactions();
+    fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));
     fireEvent.change(dialog.getByLabelText('Описание'), { target: { value: 'Черновик' } });
     fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
     fireEvent.change(dialog.getByLabelText('Описание строки'), { target: { value: 'Пакет' } });
@@ -141,6 +159,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
 
     fireEvent.click(dialog.getAllByRole('button', { name: 'Удалить строку' })[0]);
     expect(dialog.getAllByLabelText('Дата строки')).toHaveLength(1);
+    expect(dialog.getByRole('button', { name: 'Удалить строку' })).toBeDisabled();
     expect(store.getState().transactions).toHaveLength(originalCount);
   });
 });

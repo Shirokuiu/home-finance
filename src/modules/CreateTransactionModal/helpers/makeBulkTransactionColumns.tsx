@@ -1,4 +1,6 @@
 import { Flex, Input } from 'antd';
+import { AppSelect } from 'src/shared/components/AppSelect';
+import { ACCOUNT_OPTIONS } from 'src/shared/transactions/constants';
 import TransactionAmountInput from 'src/modules/CreateTransactionModal/components/TransactionAmountInput';
 import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
 import type {
@@ -17,7 +19,7 @@ import TransactionRowRemoveButton from 'src/shared/transactions/components/Trans
 
 export const makeBulkTransactionColumns = ({
   categories,
-  accountId,
+  rows,
   rowErrors,
   onChange,
   onRemove,
@@ -28,8 +30,7 @@ export const makeBulkTransactionColumns = ({
     title: AppTableTransactionCategoryColumn.title,
     width: 290,
     render: (_, { key, categoryId }) => {
-      const errors = rowErrors.get(key);
-      const error = errors?.categoryId ?? (accountId ? errors?.accountId : undefined);
+      const error = rowErrors.get(key)?.categoryId;
 
       return (
         <>
@@ -56,6 +57,7 @@ export const makeBulkTransactionColumns = ({
   {
     key: AppTableTransactionDescriptionColumn.key,
     title: AppTableTransactionDescriptionColumn.title,
+    width: 170,
     render: (_, { key, description }) => (
       <Input
         aria-label="Описание строки"
@@ -84,6 +86,36 @@ export const makeBulkTransactionColumns = ({
           />
           {error && (
             <span id={`amount-error-${key}`} className="create-transaction-modal__error">
+              {error}
+            </span>
+          )}
+        </>
+      );
+    },
+  },
+  {
+    key: 'accountId',
+    title: 'Счёт',
+    width: 230,
+    render: (_, { key, accountId }) => {
+      const error = rowErrors.get(key)?.accountId;
+      const errorId = `account-error-${key}`;
+
+      return (
+        <>
+          <AppSelect
+            aria-label="Счёт строки"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            className="create-transaction-modal__control"
+            options={ACCOUNT_OPTIONS}
+            value={accountId}
+            status={error ? 'error' : undefined}
+            onChange={(value: string) => onChange({ key, changes: { accountId: value } })}
+            onOpenChange={onPopupChange}
+          />
+          {error && (
+            <span id={errorId} className="create-transaction-modal__error">
               {error}
             </span>
           )}
@@ -123,7 +155,7 @@ export const makeBulkTransactionColumns = ({
     width: 100,
     render: (_, { key }) => (
       <Flex justify="center">
-        <TransactionRowRemoveButton onClick={() => onRemove(key)} />
+        <TransactionRowRemoveButton disabled={rows.length <= 1} onClick={() => onRemove(key)} />
       </Flex>
     ),
   },

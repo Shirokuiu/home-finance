@@ -1,12 +1,13 @@
 import { useMemo } from 'react';
 import { summarizeTransactions } from 'src/modules/CreateTransactionModal/helpers/summarizeTransactions';
 import type { BulkTransactionsSummaryProps } from 'src/modules/CreateTransactionModal/types';
-import { ACCOUNTS } from 'src/shared/transactions/constants';
 import { formatTransactionAmount } from 'src/shared/transactions/helpers';
 
-function BulkTransactionsSummary({ ready, accountId }: BulkTransactionsSummaryProps) {
-  const account = useMemo(() => ACCOUNTS.find(({ id }) => id === accountId), [accountId]);
-  const { expenses, income } = useMemo(() => summarizeTransactions(ready), [ready]);
+function BulkTransactionsSummary({ ready }: BulkTransactionsSummaryProps) {
+  const { expenses, income, creditPurchases } = useMemo(
+    () => summarizeTransactions(ready),
+    [ready],
+  );
 
   return (
     <dl className="create-transaction-modal__summary" aria-label="Итого по пакету">
@@ -16,18 +17,22 @@ function BulkTransactionsSummary({ ready, accountId }: BulkTransactionsSummaryPr
       </div>
       <div>
         <dt>Расходы</dt>
-        <dd>{formatTransactionAmount(expenses)} ₽</dd>
+        <dd data-tone={expenses > 0n ? 'expense' : undefined}>
+          {formatTransactionAmount(expenses)} ₽
+        </dd>
       </div>
       <div>
         <dt>Доходы</dt>
-        <dd>{formatTransactionAmount(income)} ₽</dd>
+        <dd data-tone={income > 0n ? 'income' : undefined}>
+          {formatTransactionAmount(income)} ₽
+        </dd>
       </div>
-      {account?.type === 'credit' && (
-        <div>
-          <dt>Покупки по кредитной карте</dt>
-          <dd>{formatTransactionAmount(expenses)} ₽</dd>
-        </div>
-      )}
+      <div>
+        <dt>Покупки по кредитным картам</dt>
+        <dd data-tone={creditPurchases > 0n ? 'credit' : undefined}>
+          {formatTransactionAmount(creditPurchases)} ₽
+        </dd>
+      </div>
     </dl>
   );
 }

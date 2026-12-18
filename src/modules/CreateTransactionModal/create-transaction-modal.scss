@@ -24,7 +24,7 @@
   }
 
   &__bulk-controls {
-    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 2fr);
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 2fr) max-content;
   }
 
   &__control.ant-picker,
@@ -55,7 +55,20 @@
 
     dd {
       margin: 0;
+      color: var(--tp-color-gray-900);
       font-weight: 600;
+
+      &[data-tone='expense'] {
+        color: var(--tp-color-red-500);
+      }
+
+      &[data-tone='income'] {
+        color: var(--tp-color-green-500);
+      }
+
+      &[data-tone='credit'] {
+        color: var(--category-card-credit-accent);
+      }
     }
   }
 
@@ -66,9 +79,15 @@
     font-size: 12px;
   }
 
-  @media (width <= 560px) {
-    &__row,
+  @media (width <= 760px) {
     &__bulk-controls {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+
+  @media (width <= 560px) {
+    &__row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
     }

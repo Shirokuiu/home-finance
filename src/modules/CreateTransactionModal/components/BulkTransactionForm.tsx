@@ -29,27 +29,28 @@ function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactio
               Применить дату ко всем
             </AppButton>
           </Form.Item>
-          <Form.Item
-            label="Счёт"
-            htmlFor="bulk-account"
-            required
-            validateStatus={bulk.accountError ? 'error' : undefined}
-            help={bulk.accountError ? bulk.accountErrorMessage : undefined}
-          >
+          <Form.Item label="Счёт для новых строк" htmlFor="bulk-account">
             <AppSelect
               id="bulk-account"
               className="create-transaction-modal__control"
-              value={bulk.accountId}
+              value={bulk.defaultAccountId}
               options={ACCOUNT_OPTIONS}
-              onChange={bulk.setAccountId}
+              onChange={bulk.setDefaultAccountId}
               onOpenChange={onPopupChange}
             />
+          </Form.Item>
+          <Form.Item>
+            <AppButton
+              onClick={bulk.applyAccountToAll}
+              disabled={!bulk.defaultAccountId || !bulk.rows.length}
+            >
+              Применить счёт ко всем
+            </AppButton>
           </Form.Item>
         </div>
       </Form>
       <BulkTransactionsTable
         categories={categories}
-        accountId={bulk.accountId}
         rows={bulk.rows}
         rowErrors={bulk.rowErrors}
         onChange={bulk.onChange}
@@ -60,7 +61,7 @@ function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactio
         <AppButton icon={<PlusOutlined aria-hidden="true" />} onClick={bulk.addRow}>
           Добавить строку
         </AppButton>
-        <BulkTransactionsSummary ready={bulk.ready} accountId={bulk.accountId} />
+        <BulkTransactionsSummary ready={bulk.ready} />
       </div>
     </>
   );

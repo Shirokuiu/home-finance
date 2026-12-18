@@ -10,6 +10,7 @@ import type {
   BulkTransactionsTableProps,
   TransactionDraftValidation,
 } from 'src/modules/CreateTransactionModal/types';
+import { DEFAULT_DEBIT_ACCOUNT_ID } from 'src/shared/transactions/constants';
 import type { EntryCategory } from 'src/shared/transactions/types';
 
 export const useBulkTransactionDraft = ({
@@ -20,7 +21,7 @@ export const useBulkTransactionDraft = ({
   categories: readonly EntryCategory[];
 }) => {
   const [rows, setRows] = useState<BulkTransactionRow[]>([]);
-  const [accountId, setAccountId] = useState<string>();
+  const [defaultAccountId, setDefaultAccountId] = useState<string>(DEFAULT_DEBIT_ACCOUNT_ID);
   const [defaultDate, setDefaultDate] = useState(today);
   const [focusRow, setFocusRow] = useState<string>();
   const [showErrors, setShowErrors] = useState(false);
@@ -32,33 +33,42 @@ export const useBulkTransactionDraft = ({
     }
   }, [focusRow]);
 
-  const firstRow = (date: string) => ({ key: nanoid(), ...createTransactionDraft(date) });
+  const createRow = ({ date, accountId }: { date: string; accountId?: string }) => ({
+    key: nanoid(),
+    ...createTransactionDraft(date),
+    accountId,
+  });
   const reset = (date: string) => {
-    setRows([firstRow(date)]);
-    setAccountId(undefined);
+    setRows([createRow({ date, accountId: DEFAULT_DEBIT_ACCOUNT_ID })]);
+    setDefaultAccountId(DEFAULT_DEBIT_ACCOUNT_ID);
     setDefaultDate(date);
     setFocusRow(undefined);
     setShowErrors(false);
   };
   const addRow = () => {
-    const row = firstRow(defaultDate);
+    const row = createRow({ date: defaultDate, accountId: defaultAccountId });
     setRows((previous) => [...previous, row]);
     setFocusRow(row.key);
   };
   const onChange: BulkTransactionsTableProps['onChange'] = ({ key, changes }) =>
     setRows((previous) => previous.map((row) => (row.key === key ? { ...row, ...changes } : row)));
   const onRemove = (key: string) =>
-    setRows((previous) => previous.filter((row) => row.key !== key));
+    setRows((previous) =>
+      previous.length > 1 ? previous.filter((row) => row.key !== key) : previous,
+    );
   const applyDateToAll = () =>
     setRows((previous) => previous.map((row) => ({ ...row, date: defaultDate })));
+
+  const applyAccountToAll = () => {
+    if (defaultAccountId) {
+      setRows((previous) => previous.map((row) => ({ ...row, accountId: defaultAccountId })));
+    }
+  };
 
   const validationByRow = new Map<string, TransactionDraftValidation>();
   for (const row of rows) {
     if (!isTransactionDraftEmpty(row)) {
-      validationByRow.set(
-        row.key,
-        validateTransactionDraft({ draft: { ...row, accountId }, categories }),
-      );
+      validationByRow.set(row.key, validateTransactionDraft({ draft: row, categories }));
     }
   }
 
@@ -68,14 +78,12 @@ export const useBulkTransactionDraft = ({
     showErrors ? [...validationByRow].map(([key, { errors }]) => [key, errors]) : [],
   );
   const invalidRows = validations.length !== ready.length;
-  const hasAccountError = validations.some(({ errors }) => Boolean(errors.accountId));
-  const accountError = showErrors && (!accountId || hasAccountError);
-  const accountErrorMessage = !accountId ? 'Выберите счёт' : 'Проверьте счёт для строк с доходами';
 
   return {
     rows,
-    accountId,
-    setAccountId,
+    defaultAccountId,
+    setDefaultAccountId,
+    applyAccountToAll,
     defaultDate,
     setDefaultDate,
     reset,
@@ -85,15 +93,13 @@ export const useBulkTransactionDraft = ({
     applyDateToAll,
     ready,
     invalidRows,
-    accountError,
-    accountErrorMessage,
     rowErrors,
     showValidation: () => setShowErrors(true),
     canContinueRow: (key: string) => Boolean(validationByRow.get(key)?.transaction),
     dirty:
       validations.length > 0 ||
-      Boolean(accountId) ||
+      defaultAccountId !== DEFAULT_DEBIT_ACCOUNT_ID ||
       defaultDate !== today ||
-      rows.some((row) => row.date !== today),
+      rows.some((row) => row.date !== today || row.accountId !== DEFAULT_DEBIT_ACCOUNT_ID),
   };
 };

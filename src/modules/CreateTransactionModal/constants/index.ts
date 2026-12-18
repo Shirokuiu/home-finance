@@ -15,7 +15,7 @@ export const TRANSACTION_TYPE_LABELS = {
   [TransactionAmountType.Income]: 'Доход',
 } as const;
 
-export const BULK_TABLE_SCROLL = { x: 840, y: 'min(36svh, 420px)' } as const;
+export const BULK_TABLE_SCROLL = { x: 1080, y: 'min(36svh, 420px)' } as const;
 
 export const TRANSACTION_COUNT_WORD = {
   zero: 'транзакций',

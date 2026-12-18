@@ -17,7 +17,7 @@ export type TransactionFormDraft = {
   description: string;
 };
 export type SingleTransactionDraft = TransactionFormDraft & { accountId?: string };
-export type BulkTransactionRow = TransactionFormDraft & { key: string };
+export type BulkTransactionRow = SingleTransactionDraft & { key: string };
 export type TransactionDraftErrors = Partial<Record<keyof SingleTransactionDraft, string>>;
 
 export type TransactionDraftValidation =
@@ -55,10 +55,9 @@ export type SingleTransactionFormProps = {
 
 export type BulkTransactionsTableProps = {
   categories: readonly EntryCategory[];
-  accountId?: string;
   rows: BulkTransactionRow[];
   rowErrors: ReadonlyMap<string, TransactionDraftErrors>;
-  onChange: (args: { key: string; changes: Partial<TransactionFormDraft> }) => void;
+  onChange: (args: { key: string; changes: Partial<SingleTransactionDraft> }) => void;
   onRemove: (key: string) => void;
   onPopupChange: (open: boolean) => void;
 };
@@ -80,7 +79,6 @@ export type BulkTransactionFormProps = {
 
 export type BulkTransactionsSummaryProps = {
   ready: readonly TransactionInput[];
-  accountId?: string;
 };
 
 export type CreateTransactionModalFooterProps = {

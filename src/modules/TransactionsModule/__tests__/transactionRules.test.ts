@@ -76,6 +76,7 @@ describe('Правила транзакций', () => {
     const onSave = vi.fn().mockRejectedValue(new Error('Ошибка сохранения'));
     const { result } = renderHook(() => useTransactionForm({ categories: CATEGORIES, onSave }));
     act(() => result.current.openForm());
+    act(() => result.current.selectMode('single'));
     act(() =>
       result.current.changeSingle({ categoryId: 'food', accountId: 'cash', amount: '10,25' }),
     );
