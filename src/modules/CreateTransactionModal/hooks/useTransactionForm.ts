@@ -1,6 +1,9 @@
 import { message, Modal } from 'antd';
 import dayjs from 'dayjs';
-import { TRANSACTION_COUNT_WORD } from 'src/modules/CreateTransactionModal/constants';
+import {
+  TRANSACTION_COUNT_WORD,
+  TRANSACTION_FORM_DEFAULT_MODE,
+} from 'src/modules/CreateTransactionModal/constants';
 import { useRef, useState, type KeyboardEvent } from 'react';
 import {
   createTransactionDraft,
@@ -20,7 +23,7 @@ export const useTransactionForm = ({ categories, onSave }: TransactionFormSessio
   const localToday = dayjs().format(TRANSACTION_DATES.Storage);
   const [sessionDate, setSessionDate] = useState(localToday);
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<TransactionFormMode>('single');
+  const [mode, setMode] = useState<TransactionFormMode>(TRANSACTION_FORM_DEFAULT_MODE);
   const [single, setSingle] = useState<SingleTransactionDraft>(() =>
     createTransactionDraft(localToday),
   );
@@ -43,7 +46,7 @@ export const useTransactionForm = ({ categories, onSave }: TransactionFormSessio
     const date = dayjs().format(TRANSACTION_DATES.Storage);
     const initial = createTransactionDraft(date);
     setSessionDate(date);
-    setMode('single');
+    setMode(TRANSACTION_FORM_DEFAULT_MODE);
     setSingle(initial);
     baseline.current = initial;
     setShowSingleErrors(false);

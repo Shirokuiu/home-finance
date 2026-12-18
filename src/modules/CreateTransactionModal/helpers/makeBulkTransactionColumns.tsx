@@ -1,4 +1,4 @@
-import { Input } from 'antd';
+import { Flex, Input } from 'antd';
 import TransactionAmountInput from 'src/modules/CreateTransactionModal/components/TransactionAmountInput';
 import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
 import type {
@@ -120,7 +120,11 @@ export const makeBulkTransactionColumns = ({
   {
     key: 'options',
     title: 'Действия',
-    width: 85,
-    render: (_, { key }) => <TransactionRowRemoveButton onClick={() => onRemove(key)} />,
+    width: 100,
+    render: (_, { key }) => (
+      <Flex justify="center">
+        <TransactionRowRemoveButton onClick={() => onRemove(key)} />
+      </Flex>
+    ),
   },
 ];
