@@ -27,6 +27,7 @@
   --category-card-income-badge-fg: #087349;
   --category-card-expense-badge-bg: #ffe8ec;
   --category-card-expense-badge-fg: #ad3452;
+  --category-card-credit-accent: #5299e7;
 
   // box-shadow
   --theme-shadow-primary: 0 0 30px 0 rgb(82 63 105 / 5%);
@@ -69,7 +70,7 @@
   --category-card-track: #d3e6fb;
   --category-card-icon-bg: #bddcff;
   --category-card-icon-fg: #235a99;
-  --category-card-accent: #5299e7;
+  --category-card-accent: var(--category-card-credit-accent);
 }
 
 [data-theme='dark'] { // stylelint-disable-line

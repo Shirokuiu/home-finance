@@ -7,6 +7,7 @@ import type { TransactionAmountType } from 'src/shared/constants';
 export type TransactionDataType = {
   key: string;
   category: string;
+  categoryId?: string;
   description: string;
   amount: TransactionDataTypeAmount;
   date: string;
@@ -19,6 +20,8 @@ export type TransactionDataTypeAmount = {
 
 export type AppTableProps<T> = Omit<TableProps<T>, 'columns'> & {
   columns?: AppTableColumn<T>[];
+  editable?: boolean;
+  onRowSave?: (row: T) => void;
 };
 
 export type AppTableColumn<T = Record<string, unknown>> = ColumnType<T> & AppTableEditableProps<T>;
@@ -35,7 +38,6 @@ export type AppTableEditableProps<T> = {
 
 export type AppTableCellProps<T> = HTMLAttributes<HTMLElement> &
   TdHTMLAttributes<HTMLElement> & {
-    cellTitle: ReactNode;
     columnIndex?: number;
     dataIndex: string;
     record: T;
@@ -48,5 +50,7 @@ export type AppTableCellProps<T> = HTMLAttributes<HTMLElement> &
     getEditValue?: (record: T) => string;
     applyEditValue?: (record: T, value: string) => T;
   };
+
+export type AppTableCategoryCellDefaultProps = PropsWithChildren<{ icon?: ReactNode }>;
 
 export type AppEditableCellProps<T> = PropsWithChildren<Readonly<AppTableCellProps<T>>>;

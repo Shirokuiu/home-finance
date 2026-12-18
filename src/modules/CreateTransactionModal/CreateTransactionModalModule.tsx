@@ -1,69 +1,67 @@
-import { AppModal } from 'src/shared/components/AppModal';
-import { DatePicker, Flex, Form, Input, InputNumber, type ModalProps } from 'antd';
-import ruRU from 'antd/locale/ru_RU';
-import { AppSelect } from 'src/shared/components/AppSelect';
-import {
-  CATEGORY_OPTIONS,
-  TRANSACTION_TYPE_OPTIONS,
-} from 'src/modules/CreateTransactionModal/constants';
-import { TransactionAmountType } from 'src/shared/constants';
-import dayjs from 'dayjs';
-import 'dayjs/locale/ru';
-import { formatAmountValue, parseAmountValue } from 'src/modules/CreateTransactionModal/helpers';
+import { Segmented } from 'antd';
+import BulkTransactionForm from 'src/modules/CreateTransactionModal/components/BulkTransactionForm';
 import CreateTransactionModalFooter from 'src/modules/CreateTransactionModal/components/CreateTransactionModalFooter/CreateTransactionModalFooter';
+import SingleTransactionForm from 'src/modules/CreateTransactionModal/components/SingleTransactionForm';
+import {
+  TRANSACTION_FORM_MODES,
+  TRANSACTION_FORM_WIDTHS,
+} from 'src/modules/CreateTransactionModal/constants';
+import type { CreateTransactionModalModuleProps } from 'src/modules/CreateTransactionModal/types';
+import { AppModal } from 'src/shared/components/AppModal';
 
 import './create-transaction-modal.scss';
 
-function CreateTransactionModalModule({
-  open,
-  onOk,
-  onCancel,
-}: Readonly<{
-  open?: ModalProps['open'];
-  onOk?: ModalProps['onOk'];
-  onCancel?: ModalProps['onCancel'];
-}>) {
+function CreateTransactionModalModule({ categories, form }: CreateTransactionModalModuleProps) {
   return (
     <AppModal
-      open={open}
-      onCancel={onCancel}
-      footer={<CreateTransactionModalFooter onCancel={onCancel} onOk={onOk} onOkAndAddNew={onOk} />}
-      title="Новая транзакция"
+      className="create-transaction-modal"
+      destroyOnHidden
+      open={form.open}
+      width={TRANSACTION_FORM_WIDTHS[form.mode]}
+      onCancel={form.closeForm}
+      footer={
+        <CreateTransactionModalFooter
+          mode={form.mode}
+          count={form.bulk.ready.length}
+          saving={form.saving}
+          onCancel={form.closeForm}
+          onSave={() => {
+            void form.save();
+          }}
+          onSaveAndAdd={() => {
+            void form.save(true);
+          }}
+        />
+      }
+      title="Добавление транзакций"
     >
-      <Form layout="vertical">
-        <Form.Item label="Категория" required>
-          <AppSelect
-            placeholder="Начните вводить название категории"
-            showSearch={{
-              optionFilterProp: 'label',
-            }}
-            options={CATEGORY_OPTIONS}
+      <form onSubmit={(event) => event.preventDefault()} onKeyDownCapture={form.handleKeyDown}>
+        <Segmented
+          className="create-transaction-modal__mode"
+          aria-label="Режим добавления транзакций"
+          block
+          options={TRANSACTION_FORM_MODES}
+          value={form.mode}
+          onChange={form.selectMode}
+        />
+        {form.mode === 'single' && (
+          <SingleTransactionForm
+            categories={categories}
+            draft={form.single}
+            errors={form.singleErrors}
+            onChange={form.changeSingle}
+            onPopupChange={form.setPopupOpen}
+            amountRef={form.amountRef}
           />
-        </Form.Item>
-        <Flex gap="10px">
-          <Form.Item label="Тип" className="create-transaction-modal__form-item">
-            <AppSelect
-              defaultValue={TransactionAmountType.Expense}
-              options={TRANSACTION_TYPE_OPTIONS}
-            />
-          </Form.Item>
-          <Form.Item label="Сумма" required className="create-transaction-modal__form-item">
-            <InputNumber formatter={formatAmountValue} parser={parseAmountValue} />
-          </Form.Item>
-          <Form.Item label="Дата" required className="create-transaction-modal__form-item">
-            <DatePicker
-              defaultValue={dayjs()}
-              format="DD.MM.YYYY"
-              allowClear={false}
-              locale={ruRU.DatePicker}
-              disabledDate={(current) => current.isAfter(dayjs(), 'day')}
-            />
-          </Form.Item>
-        </Flex>
-        <Form.Item label="Описание">
-          <Input.TextArea autoSize={{ minRows: 2 }} />
-        </Form.Item>
-      </Form>
+        )}
+        {form.mode === 'bulk' && (
+          <BulkTransactionForm
+            categories={categories}
+            bulk={form.bulk}
+            onPopupChange={form.setPopupOpen}
+          />
+        )}
+      </form>
     </AppModal>
   );
 }

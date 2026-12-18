@@ -6,32 +6,42 @@ import { useCallback, useMemo, useState } from 'react';
 export const useEditableTable = <T extends { key: Key }>({
   initialDataSource = [],
   columns = [],
+  onRowSave,
 }: {
   initialDataSource?: TableProps<T>['dataSource'];
   columns?: AppTableColumn<T>[];
+  onRowSave?: (row: T) => void;
 }) => {
   const [dataSource, setDataSource] = useState<NonNullable<TableProps<T>['dataSource']>>(
     initialDataSource ?? [],
   );
 
-  const handleSave = useCallback((row: T) => {
-    setDataSource((prevData) => {
-      const newData = [...prevData];
-      const index = newData.findIndex((item) => row.key === item.key);
-
-      if (index < 0) {
-        return prevData;
+  const handleSave = useCallback(
+    (row: T) => {
+      if (onRowSave) {
+        onRowSave(row);
+        return;
       }
 
-      const item = newData[index];
-      newData.splice(index, 1, {
-        ...item,
-        ...row,
-      });
+      setDataSource((prevData) => {
+        const newData = [...prevData];
+        const index = newData.findIndex((item) => row.key === item.key);
 
-      return newData;
-    });
-  }, []);
+        if (index < 0) {
+          return prevData;
+        }
+
+        const item = newData[index];
+        newData.splice(index, 1, {
+          ...item,
+          ...row,
+        });
+
+        return newData;
+      });
+    },
+    [onRowSave],
+  );
 
   const editableColumns: AppTableColumn<T>[] = useMemo(
     () =>
@@ -39,7 +49,6 @@ export const useEditableTable = <T extends { key: Key }>({
         ...col,
         onCell: (record: T, rowIndex): AppTableCellProps<T> => {
           const baseCellProps = col.onCell?.(record, rowIndex) ?? {};
-          const cellTitle = typeof col.title === 'function' ? '' : (col.title ?? '');
           const isEditable =
             typeof col.editable === 'function' ? col.editable(record) : col.editable;
           const isActive = typeof col.isActive === 'function' ? col.isActive(record) : col.isActive;
@@ -56,7 +65,6 @@ export const useEditableTable = <T extends { key: Key }>({
             hasEditableClassName: hasEditableClassName ?? true,
             editControl: col.editControl ?? 'input',
             dataIndex: typeof col.dataIndex === 'string' ? col.dataIndex : String(col.key ?? ''),
-            cellTitle,
             handleSave,
             getEditValue: col.getEditValue,
             applyEditValue: col.applyEditValue,

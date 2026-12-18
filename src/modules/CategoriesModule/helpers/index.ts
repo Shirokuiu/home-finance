@@ -1,0 +1,1 @@
+export { getCategoryActivity } from './getCategoryActivity';
