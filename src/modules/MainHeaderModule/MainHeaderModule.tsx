@@ -25,6 +25,11 @@ function MainHeaderModule() {
               Категории
             </NavLink>
           </li>
+          <li className="tp-14-16-500">
+            <NavLink className={getNavItemClassName} to={PageRoutes.Accounts}>
+              Счета
+            </NavLink>
+          </li>
         </ul>
       </CenterLayout>
     </div>
