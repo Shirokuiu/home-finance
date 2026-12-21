@@ -20,6 +20,7 @@
   --tp-color-gray-900: #181c32;
   --tp-color-green-500: #006C49;
   --tp-color-red-500: #f1416c;
+  --account-glass: color-mix(in srgb, var(--theme-bg-secondary) 58%, transparent);
 
   // category card
   --category-card-muted: #526579;
@@ -33,7 +34,8 @@
   --theme-shadow-primary: 0 0 30px 0 rgb(82 63 105 / 5%);
 }
 
-.category-card-module[data-tone='green'] {
+.category-card-module[data-tone='green'],
+.account-card-module[data-tone='green'] {
   --category-card-surface: #e6f8ef;
   --category-card-track: #cce8dc;
   --category-card-icon-bg: #a1edcc;
@@ -57,7 +59,8 @@
   --category-card-accent: #eb6079;
 }
 
-.category-card-module[data-tone='purple'] {
+.category-card-module[data-tone='purple'],
+.account-card-module[data-tone='purple'] {
   --category-card-surface: #f3efff;
   --category-card-track: #e6ddfa;
   --category-card-icon-bg: #ccb8ff;
@@ -65,7 +68,8 @@
   --category-card-accent: #916cf7;
 }
 
-.category-card-module[data-tone='blue'] {
+.category-card-module[data-tone='blue'],
+.account-card-module[data-tone='blue'] {
   --category-card-surface: #eef6ff;
   --category-card-track: #d3e6fb;
   --category-card-icon-bg: #bddcff;

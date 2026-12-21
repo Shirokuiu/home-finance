@@ -2,6 +2,11 @@ $screen-desktop-l: 1400px;
 $screen-mobile-m: 480px;
 
 :root {
+  --account-card-ratio: 8 / 5;
+  --account-card-max-height: 260px;
+  --account-card-padding: 14px 18px;
+  --account-card-gap: 8px;
+  --account-card-details-height: 70px;
   --category-form-placeholder-font-size: 13px;
   --category-form-modal-reference-height: 640px;
 }
