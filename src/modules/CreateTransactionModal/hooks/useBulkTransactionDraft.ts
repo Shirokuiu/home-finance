@@ -1,3 +1,4 @@
+import type { AccountOption } from 'src/shared/accounts/types';
 import { nanoid } from '@reduxjs/toolkit';
 import { useEffect, useState } from 'react';
 import {
@@ -14,9 +15,11 @@ import { DEFAULT_DEBIT_ACCOUNT_ID } from 'src/shared/transactions/constants';
 import type { EntryCategory } from 'src/shared/transactions/types';
 
 export const useBulkTransactionDraft = ({
+  accounts,
   today,
   categories,
 }: {
+  accounts: AccountOption[];
   today: string;
   categories: readonly EntryCategory[];
 }) => {
@@ -68,7 +71,7 @@ export const useBulkTransactionDraft = ({
   const validationByRow = new Map<string, TransactionDraftValidation>();
   for (const row of rows) {
     if (!isTransactionDraftEmpty(row)) {
-      validationByRow.set(row.key, validateTransactionDraft({ draft: row, categories }));
+      validationByRow.set(row.key, validateTransactionDraft({ draft: row, accounts, categories }));
     }
   }
 

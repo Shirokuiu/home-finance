@@ -8,7 +8,11 @@ function SavingsAccountCard({ balance, rate, interest }: SavingsAccountCardProps
     <AccountCardDetails
       amount={balance}
       stats={[
-        { icon: <PercentageOutlined />, label: 'Годовая ставка', value: `${rate}%` },
+        {
+          icon: <PercentageOutlined />,
+          label: 'Годовая ставка',
+          value: rate == null ? '—' : `${rate}%`,
+        },
         {
           icon: <ArrowDownOutlined />,
           label: 'Начисленные проценты',

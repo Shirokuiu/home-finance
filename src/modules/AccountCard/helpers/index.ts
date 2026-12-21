@@ -1,1 +1,1 @@
-export { getCreditDetails } from './getCreditDetails';
+export { getCreditDetails } from 'src/shared/accounts/helpers';

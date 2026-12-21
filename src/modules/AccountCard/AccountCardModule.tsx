@@ -1,3 +1,4 @@
+import { getAccountLabel } from 'src/shared/accounts/helpers';
 import { Button, Dropdown } from 'antd';
 import { EllipsisOutlined } from '@ant-design/icons';
 import { ACCOUNT_CARD_VARIANTS, MENU_ITEMS } from 'src/modules/AccountCard/constants';
@@ -8,7 +9,8 @@ import SavingsAccountCard from 'src/modules/AccountCard/components/SavingsAccoun
 
 import './AccountCardModule.scss';
 
-function AccountCardModule({ account }: AccountCardModuleProps) {
+function AccountCardModule({ account, onEdit }: AccountCardModuleProps) {
+  const label = getAccountLabel(account);
   const { Icon, tone, badge } = ACCOUNT_CARD_VARIANTS[account.type];
 
   return (
@@ -18,17 +20,26 @@ function AccountCardModule({ account }: AccountCardModuleProps) {
           <Icon />
         </span>
         <div className="account-card-module__heading">
-          <h4 className="account-card-module__title" title={account.name}>
-            {account.name}
+          <h4 className="account-card-module__title" title={label}>
+            {label}
           </h4>
           <span className="account-card-module__badge">{badge}</span>
         </div>
-        <Dropdown menu={{ items: MENU_ITEMS }} placement="bottomRight" trigger={['click']}>
+        <Dropdown
+          menu={{
+            items: MENU_ITEMS,
+            onClick: ({ key }) => {
+              if (key === 'edit') onEdit(account);
+            },
+          }}
+          placement="bottomRight"
+          trigger={['click']}
+        >
           <Button
             className="account-card-module__menu-button"
             size="small"
             icon={<EllipsisOutlined />}
-            aria-label={`Действия для счёта «${account.name}»`}
+            aria-label={`Действия для счёта «${label}»`}
             aria-haspopup="menu"
           />
         </Dropdown>

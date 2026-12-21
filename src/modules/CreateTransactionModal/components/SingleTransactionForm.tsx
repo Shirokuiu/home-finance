@@ -4,9 +4,9 @@ import TransactionDateInput from 'src/modules/CreateTransactionModal/components/
 import type { SingleTransactionFormProps } from 'src/modules/CreateTransactionModal/types';
 import { AppSelect } from 'src/shared/components/AppSelect';
 import TransactionCategorySelect from 'src/shared/transactions/components/TransactionCategorySelect';
-import { ACCOUNT_OPTIONS } from 'src/shared/transactions/constants';
 
 function SingleTransactionForm({
+  accounts,
   categories,
   draft,
   errors,
@@ -76,7 +76,7 @@ function SingleTransactionForm({
           id="transaction-account"
           className="create-transaction-modal__control"
           value={draft.accountId}
-          options={ACCOUNT_OPTIONS}
+          options={accounts}
           onChange={(accountId: string) => onChange({ accountId })}
           onOpenChange={onPopupChange}
         />

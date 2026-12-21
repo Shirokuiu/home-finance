@@ -2,6 +2,10 @@ $screen-desktop-l: 1400px;
 $screen-mobile-m: 480px;
 
 :root {
+  --account-form-spacing: 16px;
+  --account-form-modal-reference-height: 640px;
+  --account-form-inset: 4px;
+  --account-form-mobile-font-size: 12px;
   --account-card-ratio: 8 / 5;
   --account-card-max-height: 260px;
   --account-card-padding: 14px 18px;
