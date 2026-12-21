@@ -1,6 +1,6 @@
 import { Flex, Input } from 'antd';
 import { AppSelect } from 'src/shared/components/AppSelect';
-import { ACCOUNT_OPTIONS } from 'src/shared/transactions/constants';
+
 import TransactionAmountInput from 'src/modules/CreateTransactionModal/components/TransactionAmountInput';
 import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
 import type {
@@ -18,6 +18,7 @@ import TransactionCategorySelect from 'src/shared/transactions/components/Transa
 import TransactionRowRemoveButton from 'src/shared/transactions/components/TransactionRowRemoveButton';
 
 export const makeBulkTransactionColumns = ({
+  accounts,
   categories,
   rows,
   rowErrors,
@@ -108,7 +109,7 @@ export const makeBulkTransactionColumns = ({
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
             className="create-transaction-modal__control"
-            options={ACCOUNT_OPTIONS}
+            options={accounts}
             value={accountId}
             status={error ? 'error' : undefined}
             onChange={(value: string) => onChange({ key, changes: { accountId: value } })}

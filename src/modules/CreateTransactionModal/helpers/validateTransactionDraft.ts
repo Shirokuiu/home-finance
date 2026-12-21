@@ -4,23 +4,26 @@ import type {
   TransactionDraftValidation,
 } from 'src/modules/CreateTransactionModal/types';
 import { TransactionAmountType } from 'src/shared/constants';
-import { ACCOUNTS } from 'src/shared/transactions/constants';
+import type { AccountOption } from 'src/shared/accounts/types';
+
 import { parseTransactionAmount, parseTransactionDate } from 'src/shared/transactions/helpers';
 import type { EntryCategory } from 'src/shared/transactions/types';
 
 export const validateTransactionDraft = ({
+  accounts,
   draft,
   categories,
 }: {
+  accounts: readonly AccountOption[];
   draft: SingleTransactionDraft;
   categories: readonly EntryCategory[];
 }): TransactionDraftValidation => {
   const category = categories.find(({ id }) => id === draft.categoryId);
-  const account = ACCOUNTS.find(({ id }) => id === draft.accountId);
+  const account = accounts.find(({ value }) => value === draft.accountId);
   const amountKopecks = parseTransactionAmount(draft.amount);
   const validDate = parseTransactionDate({ date: draft.date }).isValid();
   const incompatibleAccount =
-    account?.type === 'credit' && category?.type === TransactionAmountType.Income;
+    account?.type === 'CREDIT_CARD' && category?.type === TransactionAmountType.Income;
   const errors: TransactionDraftErrors = {};
 
   if (!category) {
@@ -53,7 +56,7 @@ export const validateTransactionDraft = ({
     errors,
     transaction: {
       categoryId: category.id,
-      accountId: account.id,
+      accountId: account.value,
       type: category.type,
       amountKopecks,
       date: draft.date,

@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
+import type {
+  Account,
+  DebitCardAccount,
+  CreditCardAccount,
+  SavingsAccount,
+} from 'src/shared/accounts/types';
 
-export type DebitCardProps = { balance: number; income: number; expenses: number };
-export type CreditCardProps = { creditLimit: number; debt: number };
-export type SavingsAccountCardProps = { balance: number; rate: number; interest: number };
-export type Account = { id: number; name: string } & (
-  | ({ type: 'DEBIT_CARD' } & DebitCardProps)
-  | ({ type: 'CREDIT_CARD' } & CreditCardProps)
-  | ({ type: 'SAVINGS_ACCOUNT' } & SavingsAccountCardProps)
-);
-export type AccountCardModuleProps = { account: Account };
+export type DebitCardProps = Pick<DebitCardAccount, 'balance' | 'income' | 'expenses'>;
+export type CreditCardProps = Pick<CreditCardAccount, 'creditLimit' | 'debt' | 'ownFunds'>;
+export type SavingsAccountCardProps = Pick<SavingsAccount, 'balance' | 'rate' | 'interest'>;
+export type AccountCardModuleProps = { account: Account; onEdit: (account: Account) => void };
 type AccountStat = { icon: ReactNode; value: string; label: string };
 export type AccountCardDetailsProps = {
   amount: number;

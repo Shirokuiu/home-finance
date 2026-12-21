@@ -3,10 +3,10 @@ import { summarizeTransactions } from 'src/modules/CreateTransactionModal/helper
 import type { BulkTransactionsSummaryProps } from 'src/modules/CreateTransactionModal/types';
 import { formatTransactionAmount } from 'src/shared/transactions/helpers';
 
-function BulkTransactionsSummary({ ready }: BulkTransactionsSummaryProps) {
+function BulkTransactionsSummary({ accounts, ready }: BulkTransactionsSummaryProps) {
   const { expenses, income, creditPurchases } = useMemo(
-    () => summarizeTransactions(ready),
-    [ready],
+    () => summarizeTransactions({ transactions: ready, accounts }),
+    [ready, accounts],
   );
 
   return (
@@ -23,9 +23,7 @@ function BulkTransactionsSummary({ ready }: BulkTransactionsSummaryProps) {
       </div>
       <div>
         <dt>Доходы</dt>
-        <dd data-tone={income > 0n ? 'income' : undefined}>
-          {formatTransactionAmount(income)} ₽
-        </dd>
+        <dd data-tone={income > 0n ? 'income' : undefined}>{formatTransactionAmount(income)} ₽</dd>
       </div>
       <div>
         <dt>Покупки по кредитным картам</dt>

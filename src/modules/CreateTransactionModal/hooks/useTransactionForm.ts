@@ -19,7 +19,11 @@ import type {
 import { TRANSACTION_DATES } from 'src/shared/transactions/constants';
 import type { TransactionInput } from 'src/shared/transactions/types';
 
-export const useTransactionForm = ({ categories, onSave }: TransactionFormSessionProps) => {
+export const useTransactionForm = ({
+  categories,
+  accounts,
+  onSave,
+}: TransactionFormSessionProps) => {
   const localToday = dayjs().format(TRANSACTION_DATES.Storage);
   const [sessionDate, setSessionDate] = useState(localToday);
   const [open, setOpen] = useState(false);
@@ -36,11 +40,11 @@ export const useTransactionForm = ({ categories, onSave }: TransactionFormSessio
   const amountRef = useRef<TransactionAmountInputRef>(null);
   const [notifications, messageHolder] = message.useMessage();
   const [dialogs, dialogHolder] = Modal.useModal();
-  const bulk = useBulkTransactionDraft({ today: sessionDate, categories });
+  const bulk = useBulkTransactionDraft({ today: sessionDate, accounts, categories });
   const singleDirty = (Object.keys(single) as (keyof SingleTransactionDraft)[]).some(
     (field) => single[field] !== baseline.current[field],
   );
-  const singleValidation = validateTransactionDraft({ draft: single, categories });
+  const singleValidation = validateTransactionDraft({ draft: single, accounts, categories });
 
   const openForm = () => {
     const date = dayjs().format(TRANSACTION_DATES.Storage);
@@ -210,6 +214,7 @@ export const useTransactionForm = ({ categories, onSave }: TransactionFormSessio
   };
 
   return {
+    accounts,
     open,
     mode,
     openForm,

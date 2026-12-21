@@ -46,6 +46,7 @@ function CreateTransactionModalModule({ categories, form }: CreateTransactionMod
         />
         {form.mode === 'single' && (
           <SingleTransactionForm
+            accounts={form.accounts}
             categories={categories}
             draft={form.single}
             errors={form.singleErrors}
@@ -56,6 +57,7 @@ function CreateTransactionModalModule({ categories, form }: CreateTransactionMod
         )}
         {form.mode === 'bulk' && (
           <BulkTransactionForm
+            accounts={form.accounts}
             categories={categories}
             bulk={form.bulk}
             onPopupChange={form.setPopupOpen}

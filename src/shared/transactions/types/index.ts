@@ -1,8 +1,5 @@
 import type { TransactionAmountType } from 'src/shared/constants';
 
-export type AccountType = 'debit' | 'credit' | 'cash';
-export type Account = Readonly<{ id: string; name: string; type: AccountType }>;
-
 export type EntryTransactionType =
   | typeof TransactionAmountType.Expense
   | typeof TransactionAmountType.Income;

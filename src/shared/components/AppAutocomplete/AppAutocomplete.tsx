@@ -4,8 +4,9 @@ import './app-autocomplete.scss';
 
 function AppAutocomplete({
   placeholder = 'Найти...',
+  value,
   onChange,
-}: Pick<InputProps, 'placeholder' | 'onChange'>) {
+}: Pick<InputProps, 'placeholder' | 'onChange' | 'value'>) {
   return (
     <AutoComplete className="app-autocomplete">
       <ConfigProvider
@@ -36,7 +37,7 @@ function AppAutocomplete({
           },
         }}
       >
-        <Input.Search onChange={onChange} size="large" placeholder={placeholder} />
+        <Input.Search value={value} onChange={onChange} size="large" placeholder={placeholder} />
       </ConfigProvider>
     </AutoComplete>
   );

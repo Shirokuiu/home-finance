@@ -1,10 +1,16 @@
+import { Provider } from 'react-redux';
+import { createMockStore } from 'src/testConfig';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import AccountsModule from 'src/modules/AccountsModule/AccountsModule';
 
 it('показывает использование лимита только на кредитных картах и совмещает фильтры', async () => {
-  render(<AccountsModule />);
-  expect(screen.getAllByRole('article')).toHaveLength(6);
+  render(
+    <Provider store={createMockStore()}>
+      <AccountsModule />
+    </Provider>,
+  );
+  expect(screen.getAllByRole('article')).toHaveLength(7);
   expect(screen.getAllByRole('progressbar')).toHaveLength(2);
   expect(screen.getByText('23,3%')).toBeInTheDocument();
   expect(screen.getByText('0%')).toBeInTheDocument();

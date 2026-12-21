@@ -1,8 +1,15 @@
 import { TransactionAmountType } from 'src/shared/constants';
-import { ACCOUNTS } from 'src/shared/transactions/constants';
+import type { AccountOption } from 'src/shared/accounts/types';
+
 import type { TransactionInput } from 'src/shared/transactions/types';
 
-export const summarizeTransactions = (transactions: readonly TransactionInput[]) => {
+export const summarizeTransactions = ({
+  transactions,
+  accounts,
+}: {
+  transactions: readonly TransactionInput[];
+  accounts: readonly AccountOption[];
+}) => {
   let expenses = 0n;
   let income = 0n;
   let creditPurchases = 0n;
@@ -11,9 +18,9 @@ export const summarizeTransactions = (transactions: readonly TransactionInput[])
     if (transaction.type === TransactionAmountType.Expense) {
       const amount = BigInt(transaction.amountKopecks);
       expenses += amount;
-      const account = ACCOUNTS.find(({ id }) => id === transaction.accountId);
+      const account = accounts.find(({ value }) => value === transaction.accountId);
 
-      if (account?.type === 'credit') {
+      if (account?.type === 'CREDIT_CARD') {
         creditPurchases += amount;
       }
     } else {

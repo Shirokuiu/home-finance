@@ -1,3 +1,4 @@
+import { AccountFormModule } from 'src/modules/AccountFormModule';
 import { PlusOutlined } from '@ant-design/icons';
 import { Flex } from 'antd';
 
@@ -9,19 +10,36 @@ import { useAccountsModule } from 'src/modules/AccountsModule/hooks/useAccountsM
 import './AccountsModule.scss';
 
 function AccountsModule() {
-  const { groups, setSearch, selectedValues, options, handleChange } = useAccountsModule();
+  const {
+    groups,
+    search,
+    setSearch,
+    session,
+    closeForm,
+    openCreateForm,
+    openEditForm,
+    saveAccount,
+    selectedValues,
+    options,
+    handleChange,
+  } = useAccountsModule();
 
   return (
     <div className="accounts-module layout-panel">
       <Flex justify="space-between" className="accounts-module__title">
         <h2 className="tp-reset tp-18-20-600">Счета</h2>
-        <AppButton color="primary" icon={<PlusOutlined aria-hidden="true" />} size="large" disabled>
+        <AppButton
+          color="primary"
+          icon={<PlusOutlined aria-hidden="true" />}
+          size="large"
+          onClick={openCreateForm}
+        >
           Добавить
         </AppButton>
       </Flex>
 
       <div className="accounts-module__filters">
-        <AppAutocomplete onChange={(event) => setSearch(event.target.value)} />
+        <AppAutocomplete value={search} onChange={(event) => setSearch(event.target.value)} />
         <AppSelect
           aria-label="Тип счёта"
           mode="multiple"
@@ -40,13 +58,14 @@ function AccountsModule() {
             <h3 className="accounts-module__group-title tp-reset tp-18-20-600">{label}</h3>
             <div className="accounts-module__cards">
               {cards.map((account) => (
-                <AccountCardModule key={account.id} account={account} />
+                <AccountCardModule key={account.id} account={account} onEdit={openEditForm} />
               ))}
             </div>
           </section>
         ))}
         {groups.length === 0 && <p role="status">Счета не найдены</p>}
       </div>
+      <AccountFormModule session={session} onClose={closeForm} onSave={saveAccount} />
     </div>
   );
 }
