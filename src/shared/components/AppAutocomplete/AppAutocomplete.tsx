@@ -2,7 +2,10 @@ import { AutoComplete, ConfigProvider, Input, type InputProps } from 'antd';
 
 import './app-autocomplete.scss';
 
-function AppAutocomplete({ placeholder = 'Найти...' }: Pick<InputProps, 'placeholder'>) {
+function AppAutocomplete({
+  placeholder = 'Найти...',
+  onChange,
+}: Pick<InputProps, 'placeholder' | 'onChange'>) {
   return (
     <AutoComplete className="app-autocomplete">
       <ConfigProvider
@@ -33,7 +36,7 @@ function AppAutocomplete({ placeholder = 'Найти...' }: Pick<InputProps, 'pl
           },
         }}
       >
-        <Input.Search size="large" placeholder={placeholder} />
+        <Input.Search onChange={onChange} size="large" placeholder={placeholder} />
       </ConfigProvider>
     </AutoComplete>
   );
