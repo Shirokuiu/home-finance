@@ -2,6 +2,7 @@ import { message } from 'antd';
 import { validateTransactionDraft } from 'src/modules/CreateTransactionModal/helpers';
 import { makeColumns } from 'src/modules/TransactionsModule/helpers';
 import type { TransactionDataType } from 'src/shared/components/AppTable/types';
+import { selectAccountOptions } from 'src/store/slices/accountsSlice/selectors';
 import { useAppDispatch, useAppSelector } from 'src/shared/hooks';
 import { TRANSACTION_DATES } from 'src/shared/transactions/constants';
 import { parseTransactionDate } from 'src/shared/transactions/helpers';
@@ -15,6 +16,7 @@ import { transactionsSlice } from 'src/store/slices/transactionsSlice/transactio
 export const useTransactionsTable = () => {
   const dispatch = useAppDispatch();
   const transactions = useAppSelector(selectTransactions);
+  const accounts = useAppSelector(selectAccountOptions);
   const categories = useAppSelector(selectEntryCategories);
   const dataSource = useAppSelector(selectTransactionTableRows);
   const [notifications, messageHolder] = message.useMessage();
@@ -27,6 +29,7 @@ export const useTransactionsTable = () => {
     }
 
     const { transaction: values, errors } = validateTransactionDraft({
+      accounts,
       categories,
       draft: {
         categoryId: row.categoryId,

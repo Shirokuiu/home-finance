@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 
 const TransactionsPage = lazy(() => import('src/pages/TransactionsPage/TransactionsPage'));
 const CategoriesPage = lazy(() => import('src/pages/CategoriesPage/CategoriesPage'));
+const AccountsPage = lazy(() => import('src/pages/AccountsPage/AccountsPage'));
 
 dayjs.locale('ru');
 
@@ -33,6 +34,14 @@ function App() {
               </Suspense>
             }
             path={PageRoutes.Categories}
+          />
+          <Route
+            element={
+              <Suspense fallback={<>...</>}>
+                <AccountsPage />
+              </Suspense>
+            }
+            path={PageRoutes.Accounts}
           />
         </Route>
       </Routes>

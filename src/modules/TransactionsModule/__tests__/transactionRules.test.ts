@@ -1,3 +1,5 @@
+import { selectAccountOptions } from 'src/store/slices/accountsSlice/selectors';
+import { createMockStore } from 'src/testConfig';
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { getCategoryActivity } from 'src/modules/CategoriesModule/helpers';
@@ -8,6 +10,7 @@ import { TransactionAmountType } from 'src/shared/constants';
 import { formatTransactionAmount, parseTransactionAmount } from 'src/shared/transactions/helpers';
 import type { EntryCategory, Transaction } from 'src/shared/transactions/types';
 
+const ACCOUNTS = selectAccountOptions(createMockStore().getState());
 const CATEGORIES: EntryCategory[] = [
   { id: 'food', name: 'Еда', type: TransactionAmountType.Expense },
   { id: 'salary', name: 'Зарплата', type: TransactionAmountType.Income },
@@ -29,6 +32,7 @@ describe('Правила транзакций', () => {
 
   it('отклоняет доход на кредитный счёт и недействительную дату', () => {
     const { errors, transaction } = validateTransactionDraft({
+      accounts: ACCOUNTS,
       categories: CATEGORIES,
       draft: {
         categoryId: 'salary',
@@ -74,7 +78,9 @@ describe('Правила транзакций', () => {
 
   it('сохраняет черновик при ошибке и блокирует повторный вызов сохранения', async () => {
     const onSave = vi.fn().mockRejectedValue(new Error('Ошибка сохранения'));
-    const { result } = renderHook(() => useTransactionForm({ categories: CATEGORIES, onSave }));
+    const { result } = renderHook(() =>
+      useTransactionForm({ accounts: ACCOUNTS, categories: CATEGORIES, onSave }),
+    );
     act(() => result.current.openForm());
     act(() => result.current.selectMode('single'));
     act(() =>

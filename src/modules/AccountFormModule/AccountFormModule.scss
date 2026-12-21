@@ -1,0 +1,82 @@
+.account-form-modal.ant-modal {
+  top: max(var(--account-form-spacing), calc((100svh - var(--account-form-modal-reference-height)) / 2));
+  padding-bottom: 0;
+
+  .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: min(
+      var(--account-form-modal-reference-height),
+      calc(100dvh - 2 * var(--account-form-spacing))
+    );
+  }
+
+  .ant-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .ant-modal-header,
+  .ant-modal-footer {
+    flex-shrink: 0;
+  }
+}
+
+.account-form {
+  padding: var(--account-form-inset);
+
+  .ant-picker input::placeholder {
+    font-size: var(--category-form-placeholder-font-size);
+  }
+
+  &__grid {
+    display: grid;
+    align-items: end;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--account-form-spacing);
+  }
+
+  &__available {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--account-form-inset);
+    margin-bottom: var(--account-form-spacing);
+    color: var(--tp-color-gray-900);
+
+    output {
+      font-weight: 600;
+    }
+  }
+
+  .ant-form-item,
+  .ant-collapse {
+    margin-bottom: var(--account-form-spacing);
+  }
+
+  .ant-input-number,
+  .ant-picker {
+    width: 100%;
+  }
+
+  @media (width <= 520px) {
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ant-segmented-item {
+      min-width: 0;
+    }
+
+    .ant-segmented-item-label {
+      display: grid;
+      min-height: 3em;
+      padding: var(--account-form-inset);
+      font-size: var(--account-form-mobile-font-size);
+      line-height: 1.25;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      place-items: center;
+    }
+  }
+}

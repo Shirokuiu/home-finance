@@ -1,3 +1,4 @@
+import type { AccountOption } from 'src/shared/accounts/types';
 import type { ComponentRef, Ref } from 'react';
 import type { InputNumber } from 'antd';
 import type { useTransactionForm } from 'src/modules/CreateTransactionModal/hooks/useTransactionForm';
@@ -45,6 +46,7 @@ export type TransactionDateInputProps = TransactionEditorProps & {
 };
 
 export type SingleTransactionFormProps = {
+  accounts: AccountOption[];
   categories: readonly EntryCategory[];
   draft: SingleTransactionDraft;
   errors: TransactionDraftErrors;
@@ -54,6 +56,7 @@ export type SingleTransactionFormProps = {
 };
 
 export type BulkTransactionsTableProps = {
+  accounts: AccountOption[];
   categories: readonly EntryCategory[];
   rows: BulkTransactionRow[];
   rowErrors: ReadonlyMap<string, TransactionDraftErrors>;
@@ -63,6 +66,7 @@ export type BulkTransactionsTableProps = {
 };
 
 export type TransactionFormSessionProps = Readonly<{
+  accounts: AccountOption[];
   categories: readonly EntryCategory[];
   onSave: (transactions: readonly TransactionInput[]) => void | Promise<void>;
 }>;
@@ -72,12 +76,14 @@ export type CreateTransactionModalModuleProps = Pick<TransactionFormSessionProps
 };
 
 export type BulkTransactionFormProps = {
+  accounts: AccountOption[];
   categories: readonly EntryCategory[];
   bulk: ReturnType<typeof useBulkTransactionDraft>;
   onPopupChange: (open: boolean) => void;
 };
 
 export type BulkTransactionsSummaryProps = {
+  accounts: AccountOption[];
   ready: readonly TransactionInput[];
 };
 

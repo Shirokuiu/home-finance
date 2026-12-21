@@ -40,7 +40,10 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     const { store, originalCount, dialog } = await renderTransactions();
     fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));
     await selectOption({ input: dialog.getByLabelText('Категория'), value: 'Продукты' });
-    await selectOption({ input: dialog.getByLabelText('Счёт'), value: 'Ozon — кредитная карта' });
+    await selectOption({
+      input: dialog.getByLabelText('Счёт'),
+      value: 'Ozon Банк — Кредитная карта',
+    });
     expect(dialog.queryByLabelText('Тип')).not.toBeInTheDocument();
     const amount = dialog.getByLabelText('Сумма, ₽');
     fireEvent.change(amount, { target: { value: '120,05' } });
@@ -56,7 +59,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
       description: 'Первая покупка',
     });
     expect(await screen.findByText('Первая покупка')).toBeInTheDocument();
-    expect(dialog.getByText('Ozon — кредитная карта')).toBeInTheDocument();
+    expect(dialog.getByText('Ozon Банк — Кредитная карта')).toBeInTheDocument();
     expect(dialog.getByLabelText('Описание')).toHaveValue('');
     expect(amount).toHaveValue('');
     expect(amount).toHaveFocus();
@@ -65,10 +68,10 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
   it('добавляет строку по Enter и сохраняет пакет только после исправления ошибок', async () => {
     const { store, originalCount, dialog } = await renderTransactions();
     fireEvent.click(dialog.getByRole('radio', { name: 'Массовое добавление' }));
-    expect(dialog.getAllByText('Дебетовая карта')).toHaveLength(2);
+    expect(dialog.getAllByText('Т-Банк — Дебетовая карта')).toHaveLength(2);
     expect(dialog.getByRole('button', { name: 'Удалить строку' })).toBeDisabled();
     const defaultAccount = dialog.getByLabelText('Счёт для новых строк');
-    await selectOption({ input: defaultAccount, value: 'Ozon — кредитная карта' });
+    await selectOption({ input: defaultAccount, value: 'Ozon Банк — Кредитная карта' });
     await selectOption({
       input: dialog.getAllByLabelText('Категория строки')[0],
       value: 'Продукты',
@@ -103,7 +106,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     fireEvent.click(dialog.getByRole('button', { name: 'Применить счёт ко всем' }));
     await selectOption({
       input: dialog.getAllByLabelText('Счёт строки')[0],
-      value: 'Ozon — кредитная карта',
+      value: 'Ozon Банк — Кредитная карта',
     });
     const creditSummary = dialog.getByText('Покупки по кредитным картам').parentElement;
     expect(creditSummary).toHaveTextContent('100,25 ₽');

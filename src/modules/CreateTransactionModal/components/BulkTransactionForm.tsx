@@ -6,9 +6,13 @@ import TransactionDateInput from 'src/modules/CreateTransactionModal/components/
 import type { BulkTransactionFormProps } from 'src/modules/CreateTransactionModal/types';
 import { AppButton } from 'src/shared/components/AppButton';
 import { AppSelect } from 'src/shared/components/AppSelect';
-import { ACCOUNT_OPTIONS } from 'src/shared/transactions/constants';
 
-function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactionFormProps) {
+function BulkTransactionForm({
+  accounts,
+  bulk,
+  categories,
+  onPopupChange,
+}: BulkTransactionFormProps) {
   return (
     <>
       <Form component={false} layout="vertical">
@@ -34,7 +38,7 @@ function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactio
               id="bulk-account"
               className="create-transaction-modal__control"
               value={bulk.defaultAccountId}
-              options={ACCOUNT_OPTIONS}
+              options={accounts}
               onChange={bulk.setDefaultAccountId}
               onOpenChange={onPopupChange}
             />
@@ -50,6 +54,7 @@ function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactio
         </div>
       </Form>
       <BulkTransactionsTable
+        accounts={accounts}
         categories={categories}
         rows={bulk.rows}
         rowErrors={bulk.rowErrors}
@@ -61,7 +66,7 @@ function BulkTransactionForm({ bulk, categories, onPopupChange }: BulkTransactio
         <AppButton icon={<PlusOutlined aria-hidden="true" />} onClick={bulk.addRow}>
           Добавить строку
         </AppButton>
-        <BulkTransactionsSummary ready={bulk.ready} />
+        <BulkTransactionsSummary accounts={accounts} ready={bulk.ready} />
       </div>
     </>
   );
