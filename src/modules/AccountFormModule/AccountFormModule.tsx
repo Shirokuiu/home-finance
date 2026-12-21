@@ -13,7 +13,6 @@ function AccountFormModule({ session, onClose, onSave }: AccountFormModuleProps)
   return (
     <AppModal
       className="account-form-modal"
-      centered
       destroyOnHidden
       open={Boolean(session)}
       title={editing ? 'Редактирование счёта' : 'Добавление счёта'}

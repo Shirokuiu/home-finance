@@ -1,8 +1,14 @@
 .account-form-modal.ant-modal {
+  top: max(var(--account-form-spacing), calc((100svh - var(--account-form-modal-reference-height)) / 2));
+  padding-bottom: 0;
+
   .ant-modal-container {
     display: flex;
     flex-direction: column;
-    max-height: calc(100dvh - 2 * var(--account-form-spacing));
+    max-height: min(
+      var(--account-form-modal-reference-height),
+      calc(100dvh - 2 * var(--account-form-spacing))
+    );
   }
 
   .ant-modal-body {
