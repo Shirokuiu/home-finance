@@ -61,6 +61,7 @@ export const makeBulkTransactionColumns = ({
     width: 170,
     render: (_, { key, description }) => (
       <Input
+        placeholder="Введите описание"
         aria-label="Описание строки"
         value={description}
         onChange={(event) => onChange({ key, changes: { description: event.target.value } })}
@@ -105,6 +106,7 @@ export const makeBulkTransactionColumns = ({
       return (
         <>
           <AppSelect
+            placeholder="Выберите счёт"
             aria-label="Счёт строки"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}

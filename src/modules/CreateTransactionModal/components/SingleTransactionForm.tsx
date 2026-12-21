@@ -73,6 +73,7 @@ function SingleTransactionForm({
         help={errors.accountId}
       >
         <AppSelect
+          placeholder="Выберите счёт"
           id="transaction-account"
           className="create-transaction-modal__control"
           value={draft.accountId}
@@ -83,6 +84,7 @@ function SingleTransactionForm({
       </Form.Item>
       <Form.Item label="Описание" htmlFor="transaction-description">
         <Input.TextArea
+          placeholder="Введите описание транзакции"
           id="transaction-description"
           autoSize={{ minRows: 2 }}
           value={draft.description}

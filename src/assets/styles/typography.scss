@@ -171,3 +171,10 @@ body {
   opacity: 1;
 }
 
+.ant-modal-body {
+  input::placeholder,
+  textarea::placeholder,
+  .ant-select-placeholder {
+    font-size: var(--modal-placeholder-font-size);
+  }
+}

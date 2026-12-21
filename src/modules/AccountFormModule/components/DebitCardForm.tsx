@@ -9,10 +9,10 @@ function DebitCardForm() {
         label="Начальный баланс, ₽"
         rules={[REQUIRED_AMOUNT, ...MONEY_RULES]}
       >
-        <InputNumber decimalSeparator="," />
+        <InputNumber placeholder="0,00" decimalSeparator="," />
       </Form.Item>
       <Form.Item name="lastFour" label="Последние 4 цифры карты" rules={[CARD_RULE]}>
-        <Input inputMode="numeric" />
+        <Input placeholder="Например, 1234" inputMode="numeric" />
       </Form.Item>
     </div>
   );

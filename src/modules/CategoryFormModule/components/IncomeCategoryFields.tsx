@@ -21,7 +21,7 @@ function IncomeCategoryFields({ hasSchedule }: IncomeCategoryFieldsProps) {
         label="Планируемый доход за месяц, ₽"
         rules={[NON_NEGATIVE_AMOUNT_RULE]}
       >
-        <InputNumber className="category-form__control" />
+        <InputNumber placeholder="0,00" className="category-form__control" />
       </Form.Item>
       <Form.Item<CategoryDraft> name="hasSchedule" valuePropName="checked">
         <Checkbox>Указать график поступлений</Checkbox>
@@ -33,14 +33,22 @@ function IncomeCategoryFields({ hasSchedule }: IncomeCategoryFieldsProps) {
             label="День аванса"
             rules={[OPTIONAL_PAYMENT_DAY_RULE]}
           >
-            <AppSelect className="category-form__control" options={OPTIONAL_PAYMENT_DAY_OPTIONS} />
+            <AppSelect
+              placeholder="Выберите день аванса"
+              className="category-form__control"
+              options={OPTIONAL_PAYMENT_DAY_OPTIONS}
+            />
           </Form.Item>
           <Form.Item<CategoryDraft>
             name="settlementDay"
             label="День расчёта"
             rules={[OPTIONAL_PAYMENT_DAY_RULE]}
           >
-            <AppSelect className="category-form__control" options={OPTIONAL_PAYMENT_DAY_OPTIONS} />
+            <AppSelect
+              placeholder="Выберите день расчёта"
+              className="category-form__control"
+              options={OPTIONAL_PAYMENT_DAY_OPTIONS}
+            />
           </Form.Item>
         </div>
       )}

@@ -25,10 +25,6 @@
 .account-form {
   padding: var(--account-form-inset);
 
-  .ant-picker input::placeholder {
-    font-size: var(--category-form-placeholder-font-size);
-  }
-
   &__grid {
     display: grid;
     align-items: end;

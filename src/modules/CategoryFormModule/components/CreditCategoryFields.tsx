@@ -20,7 +20,7 @@ function CreditCategoryFields() {
           label="Сумма кредита, ₽"
           rules={[{ required: true, message: 'Введите сумму кредита' }, POSITIVE_AMOUNT_RULE]}
         >
-          <InputNumber className="category-form__control" />
+          <InputNumber placeholder="0,00" className="category-form__control" />
         </Form.Item>
         <Form.Item<CategoryDraft>
           name="repaidPrincipal"
@@ -43,21 +43,25 @@ function CreditCategoryFields() {
             }),
           ]}
         >
-          <InputNumber className="category-form__control" />
+          <InputNumber placeholder="0,00" className="category-form__control" />
         </Form.Item>
         <Form.Item<CategoryDraft>
           name="monthlyPayment"
           label="Ежемесячный платёж, ₽"
           rules={[{ required: true, message: 'Введите ежемесячный платёж' }, POSITIVE_AMOUNT_RULE]}
         >
-          <InputNumber className="category-form__control" />
+          <InputNumber placeholder="0,00" className="category-form__control" />
         </Form.Item>
         <Form.Item<CategoryDraft>
           name="paymentDay"
           label="День платежа"
           rules={[{ required: true, message: 'Выберите день платежа' }, CREDIT_PAYMENT_DAY_RULE]}
         >
-          <AppSelect className="category-form__control" options={CREDIT_PAYMENT_DAY_OPTIONS} />
+          <AppSelect
+            placeholder="Выберите день платежа"
+            className="category-form__control"
+            options={CREDIT_PAYMENT_DAY_OPTIONS}
+          />
         </Form.Item>
       </div>
     </fieldset>

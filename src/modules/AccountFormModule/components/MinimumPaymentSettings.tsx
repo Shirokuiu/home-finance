@@ -10,7 +10,7 @@ function MinimumPaymentSettings() {
   return (
     <>
       <Form.Item name={['payment', 'method']} label="Способ расчёта">
-        <AppSelect options={[...PAYMENT_OPTIONS]} />
+        <AppSelect placeholder="Выберите способ расчёта" options={[...PAYMENT_OPTIONS]} />
       </Form.Item>
       <div className="account-form__grid">
         {method === 'percent' && (
@@ -21,7 +21,7 @@ function MinimumPaymentSettings() {
               label="Процент от задолженности, %"
               rules={[{ type: 'number', min: 0, max: 100, message: 'Введите процент от 0 до 100' }]}
             >
-              <InputNumber decimalSeparator="," />
+              <InputNumber placeholder="От 0 до 100" decimalSeparator="," />
             </Form.Item>
             <Form.Item
               name={['payment', 'threshold']}
@@ -29,7 +29,7 @@ function MinimumPaymentSettings() {
               label="Минимальный порог платежа, ₽"
               rules={[...MONEY_RULES]}
             >
-              <InputNumber decimalSeparator="," />
+              <InputNumber placeholder="0,00" decimalSeparator="," />
             </Form.Item>
           </>
         )}
@@ -40,7 +40,7 @@ function MinimumPaymentSettings() {
             label="Фиксированная сумма платежа, ₽"
             rules={[...MONEY_RULES]}
           >
-            <InputNumber decimalSeparator="," />
+            <InputNumber placeholder="0,00" decimalSeparator="," />
           </Form.Item>
         )}
         <Form.Item
@@ -49,7 +49,7 @@ function MinimumPaymentSettings() {
           label="Ближайший минимальный платёж, ₽"
           rules={[...MONEY_RULES]}
         >
-          <InputNumber decimalSeparator="," />
+          <InputNumber placeholder="0,00" decimalSeparator="," />
         </Form.Item>
         <Form.Item
           name={['payment', 'dueDate']}

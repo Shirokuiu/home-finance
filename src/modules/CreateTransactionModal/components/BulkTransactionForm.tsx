@@ -35,6 +35,7 @@ function BulkTransactionForm({
           </Form.Item>
           <Form.Item label="Счёт для новых строк" htmlFor="bulk-account">
             <AppSelect
+              placeholder="Выберите счёт"
               id="bulk-account"
               className="create-transaction-modal__control"
               value={bulk.defaultAccountId}

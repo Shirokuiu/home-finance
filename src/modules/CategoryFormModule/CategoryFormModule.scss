@@ -3,11 +3,6 @@
 }
 
 .category-form {
-  input::placeholder,
-  textarea::placeholder {
-    font-size: var(--category-form-placeholder-font-size);
-  }
-
   &__subtitle {
     margin: 0 0 16px;
     color: var(--theme-tp-color-tertiary);
