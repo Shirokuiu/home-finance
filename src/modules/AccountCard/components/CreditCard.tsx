@@ -4,8 +4,8 @@ import { RUB_FORMATTER } from 'src/modules/CategoryCard/constants';
 import type { CreditCardProps } from 'src/modules/AccountCard/types/types';
 import AccountCardDetails from 'src/modules/AccountCard/components/AccountCardDetails';
 
-function CreditCard({ creditLimit, debt, ownFunds }: CreditCardProps) {
-  const { available, progress } = getCreditDetails({ creditLimit, debt, ownFunds });
+function CreditCard({ creditLimit, debt }: CreditCardProps) {
+  const { available, progress } = getCreditDetails({ creditLimit, debt });
   return (
     <AccountCardDetails
       amount={available}

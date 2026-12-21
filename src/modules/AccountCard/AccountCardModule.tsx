@@ -48,11 +48,7 @@ function AccountCardModule({ account, onEdit }: AccountCardModuleProps) {
         <DebitCard balance={account.balance} income={account.income} expenses={account.expenses} />
       )}
       {account.type === 'CREDIT_CARD' && (
-        <CreditCard
-          creditLimit={account.creditLimit}
-          debt={account.debt}
-          ownFunds={account.ownFunds}
-        />
+        <CreditCard creditLimit={account.creditLimit} debt={account.debt} />
       )}
       {account.type === 'SAVINGS_ACCOUNT' && (
         <SavingsAccountCard

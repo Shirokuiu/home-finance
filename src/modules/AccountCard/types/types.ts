@@ -7,7 +7,7 @@ import type {
 } from 'src/shared/accounts/types';
 
 export type DebitCardProps = Pick<DebitCardAccount, 'balance' | 'income' | 'expenses'>;
-export type CreditCardProps = Pick<CreditCardAccount, 'creditLimit' | 'debt' | 'ownFunds'>;
+export type CreditCardProps = Pick<CreditCardAccount, 'creditLimit' | 'debt'>;
 export type SavingsAccountCardProps = Pick<SavingsAccount, 'balance' | 'rate' | 'interest'>;
 export type AccountCardModuleProps = { account: Account; onEdit: (account: Account) => void };
 type AccountStat = { icon: ReactNode; value: string; label: string };

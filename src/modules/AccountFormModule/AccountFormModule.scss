@@ -25,16 +25,22 @@
 .account-form {
   padding: var(--account-form-inset);
 
+  .ant-picker input::placeholder {
+    font-size: var(--category-form-placeholder-font-size);
+  }
+
   &__grid {
     display: grid;
+    align-items: end;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--account-form-spacing);
   }
 
   &__available {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
+    gap: var(--account-form-inset);
     margin-bottom: var(--account-form-spacing);
     color: var(--tp-color-gray-900);
 

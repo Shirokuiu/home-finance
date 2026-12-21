@@ -31,7 +31,6 @@ export type CreditCardAccount = AccountBase & {
   lastFour?: string;
   creditLimit: number;
   debt: number;
-  ownFunds?: number;
   grace?: GracePeriodSettings;
   payment?: MinimumPaymentSettings;
 };

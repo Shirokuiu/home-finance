@@ -65,15 +65,14 @@ describe('Форма счёта', { timeout: 20000 }, () => {
       lastFour: '0012',
     });
   });
-  it('разделяет обязательный платёж и льготный период, учитывает собственные средства сверх лимита', async () => {
+  it('разделяет обязательный платёж и льготный период, показывает ноль при превышении лимита', async () => {
     const { store, dialog, submit } = await createAccount();
     fireEvent.click(dialog.getByRole('radio', { name: 'Кредитная карта' }));
     change({ label: 'Название счёта', value: 'Кредит' });
     await dialog.findByLabelText('Кредитный лимит, ₽');
     change({ label: 'Кредитный лимит, ₽', value: '100' });
     change({ label: 'Текущая задолженность, ₽', value: '120' });
-    change({ label: 'Собственные средства, ₽', value: '25' });
-    await waitFor(() => expect(dialog.getByRole('status')).toHaveTextContent('5 ₽'));
+    await waitFor(() => expect(dialog.getByRole('status')).toHaveTextContent(/^0 ₽$/));
     fireEvent.click(dialog.getByText('Льготный период'));
     await select({
       input: dialog.getByLabelText('Тип льготного периода'),
@@ -96,11 +95,12 @@ describe('Форма счёта', { timeout: 20000 }, () => {
       expect(store.getState().accounts.at(-1)).toMatchObject({
         type: 'CREDIT_CARD',
         debt: 120,
-        ownFunds: 25,
         grace: { mode: 'first', repayment: 90 },
         payment: { method: 'statement', nextAmount: 10 },
       }),
     );
+    const card = screen.getByRole('heading', { name: 'Кредит' }).closest('article');
+    expect(card?.querySelector('.account-card-module__amount')).toHaveTextContent(/^0 ₽$/);
     expect(store.getState().accounts.at(-1)).not.toHaveProperty('grace.statementDay');
   });
   it('сохраняет независимые даты и суммы при правке названия со свёрнутыми настройками', async () => {
@@ -111,7 +111,6 @@ describe('Форма счёта', { timeout: 20000 }, () => {
       type: 'CREDIT_CARD',
       creditLimit: 120000,
       debt: 5000,
-      ownFunds: 125,
       grace: {
         mode: 'statement',
         days: 55,
@@ -139,6 +138,7 @@ describe('Форма счёта', { timeout: 20000 }, () => {
     fireEvent.click(await screen.findByText('Редактировать'));
     const dialog = within(await screen.findByRole('dialog'));
     await dialog.findByLabelText('День формирования выписки');
+    await waitFor(() => expect(dialog.getByRole('status')).toHaveTextContent(/^115 000 ₽$/));
     expect(dialog.getByLabelText('Дата ближайшего платежа')).toHaveValue('18.01.2027');
     change({ label: 'Название счёта', value: 'Новая карта' });
     fireEvent.click(dialog.getByRole('button', { name: 'Сохранить' }));

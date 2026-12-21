@@ -9,7 +9,6 @@ export const ACCOUNT_DEFAULTS = {
   name: '',
   balance: 0,
   debt: 0,
-  ownFunds: 0,
   payment: { method: 'statement' },
 } as const satisfies AccountDraft;
 export const TYPE_OPTIONS = [

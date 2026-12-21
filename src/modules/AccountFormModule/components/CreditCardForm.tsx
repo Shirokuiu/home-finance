@@ -11,19 +11,17 @@ function CreditCardForm({ activeKeys, onChange }: SettingsProps) {
   const form = Form.useFormInstance<AccountDraft>();
   const creditLimit = Form.useWatch('creditLimit', form);
   const debt = Form.useWatch('debt', form);
-  const ownFunds = Form.useWatch('ownFunds', form);
   const { available } = getCreditDetails({
     creditLimit: creditLimit ?? 0,
     debt: debt ?? 0,
-    ownFunds: ownFunds ?? 0,
   });
 
   return (
     <>
+      <Form.Item name="lastFour" label="Последние 4 цифры карты" rules={[CARD_RULE]}>
+        <Input inputMode="numeric" />
+      </Form.Item>
       <div className="account-form__grid">
-        <Form.Item name="lastFour" label="Последние 4 цифры карты" rules={[CARD_RULE]}>
-          <Input inputMode="numeric" />
-        </Form.Item>
         <Form.Item
           name="creditLimit"
           label="Кредитный лимит, ₽"
@@ -37,9 +35,6 @@ function CreditCardForm({ activeKeys, onChange }: SettingsProps) {
           label="Текущая задолженность, ₽"
           rules={[REQUIRED_AMOUNT, ...MONEY_RULES]}
         >
-          <InputNumber decimalSeparator="," />
-        </Form.Item>
-        <Form.Item name="ownFunds" label="Собственные средства, ₽" rules={[...MONEY_RULES]}>
           <InputNumber decimalSeparator="," />
         </Form.Item>
       </div>

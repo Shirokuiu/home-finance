@@ -20,7 +20,6 @@ export const getAccount = ({
     lastFour,
     creditLimit,
     debt = 0,
-    ownFunds,
     grace,
     payment,
     rate,
@@ -36,7 +35,6 @@ export const getAccount = ({
       lastFour,
       creditLimit,
       debt,
-      ownFunds: ownFunds ?? 0,
       grace,
       payment,
     };
