@@ -52,7 +52,7 @@ function CategoryForm({ formId, session, onSave }: CategoryFormProps) {
       </Form.Item>
 
       <Form.Item<CategoryDraft> name="description" label="Описание">
-        <Input.TextArea rows={2} />
+        <Input.TextArea placeholder="Введите описание категории" rows={2} />
       </Form.Item>
 
       {type === TransactionAmountType.Expense && <ExpenseCategoryFields hasBudget={hasBudget} />}

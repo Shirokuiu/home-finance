@@ -42,4 +42,4 @@ export type SavingsAccount = AccountBase & {
   accrual?: SavingsInterestSettings;
 };
 export type Account = DebitCardAccount | CreditCardAccount | SavingsAccount;
-export type AccountOption = { value: string; label: string; type: Account['type'] | 'cash' };
+export type AccountOption = { value: string; label: string; type: Account['type'] };

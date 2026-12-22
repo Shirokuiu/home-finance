@@ -19,7 +19,7 @@ function CreditCardForm({ activeKeys, onChange }: SettingsProps) {
   return (
     <>
       <Form.Item name="lastFour" label="Последние 4 цифры карты" rules={[CARD_RULE]}>
-        <Input inputMode="numeric" />
+        <Input placeholder="Например, 1234" inputMode="numeric" />
       </Form.Item>
       <div className="account-form__grid">
         <Form.Item
@@ -28,14 +28,14 @@ function CreditCardForm({ activeKeys, onChange }: SettingsProps) {
           rules={[REQUIRED_AMOUNT, POSITIVE_AMOUNT_RULE, ...MONEY_RULES]}
           validateFirst
         >
-          <InputNumber decimalSeparator="," />
+          <InputNumber placeholder="0,00" decimalSeparator="," />
         </Form.Item>
         <Form.Item
           name="debt"
           label="Текущая задолженность, ₽"
           rules={[REQUIRED_AMOUNT, ...MONEY_RULES]}
         >
-          <InputNumber decimalSeparator="," />
+          <InputNumber placeholder="0,00" decimalSeparator="," />
         </Form.Item>
       </div>
       <div className="account-form__available">
@@ -63,7 +63,7 @@ function CreditCardForm({ activeKeys, onChange }: SettingsProps) {
             forceRender: true,
             children: (
               <Form.Item label="Описание счёта" name="description">
-                <Input.TextArea rows={2} />
+                <Input.TextArea placeholder="Введите описание счёта" rows={2} />
               </Form.Item>
             ),
           },

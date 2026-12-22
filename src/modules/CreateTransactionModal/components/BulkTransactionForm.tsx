@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { getTransactionAccountOptions } from 'src/shared/transactions/helpers';
 import { PlusOutlined } from '@ant-design/icons';
 import { Form } from 'antd';
 import BulkTransactionsSummary from 'src/modules/CreateTransactionModal/components/BulkTransactionsSummary';
@@ -13,6 +15,8 @@ function BulkTransactionForm({
   categories,
   onPopupChange,
 }: BulkTransactionFormProps) {
+  const accountGroups = useMemo(() => getTransactionAccountOptions(accounts), [accounts]);
+
   return (
     <>
       <Form component={false} layout="vertical">
@@ -35,10 +39,12 @@ function BulkTransactionForm({
           </Form.Item>
           <Form.Item label="Счёт для новых строк" htmlFor="bulk-account">
             <AppSelect
+              placeholder="Выберите счёт"
               id="bulk-account"
               className="create-transaction-modal__control"
               value={bulk.defaultAccountId}
-              options={accounts}
+              options={accountGroups}
+              popupMatchSelectWidth={false}
               onChange={bulk.setDefaultAccountId}
               onOpenChange={onPopupChange}
             />
@@ -54,7 +60,7 @@ function BulkTransactionForm({
         </div>
       </Form>
       <BulkTransactionsTable
-        accounts={accounts}
+        accountGroups={accountGroups}
         categories={categories}
         rows={bulk.rows}
         rowErrors={bulk.rowErrors}

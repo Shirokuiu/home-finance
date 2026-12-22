@@ -1,3 +1,4 @@
+import type { getTransactionAccountOptions } from 'src/shared/transactions/helpers';
 import type { AccountOption } from 'src/shared/accounts/types';
 import type { ComponentRef, Ref } from 'react';
 import type { InputNumber } from 'antd';
@@ -56,7 +57,7 @@ export type SingleTransactionFormProps = {
 };
 
 export type BulkTransactionsTableProps = {
-  accounts: AccountOption[];
+  accountGroups: ReturnType<typeof getTransactionAccountOptions>;
   categories: readonly EntryCategory[];
   rows: BulkTransactionRow[];
   rowErrors: ReadonlyMap<string, TransactionDraftErrors>;

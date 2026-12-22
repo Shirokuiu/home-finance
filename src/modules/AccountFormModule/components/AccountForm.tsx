@@ -1,5 +1,5 @@
 import { Form, Input, Segmented } from 'antd';
-import { TYPE_OPTIONS } from '../constants';
+import { ACCOUNT_NAME_PLACEHOLDERS, TYPE_OPTIONS } from '../constants';
 import { useAccountForm } from '../hooks/useAccountForm';
 import type { AccountDraft, AccountFormProps } from '../types';
 import DebitCardForm from './DebitCardForm';
@@ -34,7 +34,7 @@ function AccountForm({ formId, session, onSave }: AccountFormProps) {
         label="Название счёта"
         rules={[{ required: true, whitespace: true, message: 'Введите название счёта' }]}
       >
-        <Input />
+        <Input placeholder={ACCOUNT_NAME_PLACEHOLDERS[type]} />
       </Form.Item>
       {type === 'DEBIT_CARD' && <DebitCardForm />}
       {type === 'CREDIT_CARD' && (
@@ -45,7 +45,7 @@ function AccountForm({ formId, session, onSave }: AccountFormProps) {
       )}
       {type !== 'CREDIT_CARD' && (
         <Form.Item name="description" label="Описание">
-          <Input.TextArea rows={2} />
+          <Input.TextArea placeholder="Введите описание счёта" rows={2} />
         </Form.Item>
       )}
     </Form>

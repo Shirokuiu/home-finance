@@ -25,14 +25,18 @@ function ExpenseCategoryFields({ hasBudget }: ExpenseCategoryFieldsProps) {
             label="Лимит расходов, ₽"
             rules={[{ required: true, message: 'Введите лимит расходов' }, POSITIVE_AMOUNT_RULE]}
           >
-            <InputNumber className="category-form__control" />
+            <InputNumber placeholder="0,00" className="category-form__control" />
           </Form.Item>
           <Form.Item<CategoryDraft>
             name="period"
             label="Период"
             rules={[{ required: true, message: 'Выберите период' }]}
           >
-            <AppSelect className="category-form__control" options={BUDGET_PERIOD_OPTIONS} />
+            <AppSelect
+              placeholder="Выберите период"
+              className="category-form__control"
+              options={BUDGET_PERIOD_OPTIONS}
+            />
           </Form.Item>
         </div>
       )}

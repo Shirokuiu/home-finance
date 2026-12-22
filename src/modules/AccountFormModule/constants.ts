@@ -11,6 +11,12 @@ export const ACCOUNT_DEFAULTS = {
   debt: 0,
   payment: { method: 'statement' },
 } as const satisfies AccountDraft;
+export const ACCOUNT_NAME_PLACEHOLDERS = {
+  DEBIT_CARD: 'Например, Зарплатная карта',
+  CREDIT_CARD: 'Например, Кредитная карта Т-Банка',
+  SAVINGS_ACCOUNT: 'Например, Копилка',
+} as const satisfies Record<AccountDraft['type'], string>;
+
 export const TYPE_OPTIONS = [
   { label: ACCOUNT_TYPES.DEBIT_CARD, value: 'DEBIT_CARD' },
   { label: ACCOUNT_TYPES.CREDIT_CARD, value: 'CREDIT_CARD' },

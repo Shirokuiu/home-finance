@@ -101,7 +101,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
       target: { value: '200,75' },
     });
     expect(await dialog.findByText('Доход нельзя зачислить на кредитный счёт')).toBeInTheDocument();
-    await selectOption({ input: defaultAccount, value: 'Наличные' });
+    await selectOption({ input: defaultAccount, value: 'Сбербанк — Дебетовая карта' });
     expect(dialog.getByText('Доход нельзя зачислить на кредитный счёт')).toBeInTheDocument();
     fireEvent.click(dialog.getByRole('button', { name: 'Применить счёт ко всем' }));
     await selectOption({
@@ -123,7 +123,7 @@ describe('Добавление транзакций', { timeout: 25000 }, () => 
     await waitFor(() => expect(store.getState().transactions).toHaveLength(originalCount + 2));
     expect(store.getState().transactions.slice(0, 2)).toMatchObject([
       { accountId: 'ozon-credit', amountKopecks: 10025, type: 'EXPENSE' },
-      { accountId: 'cash', amountKopecks: 20075, type: 'INCOME' },
+      { accountId: 'sber', amountKopecks: 20075, type: 'INCOME' },
     ]);
     expect(await screen.findByText('Доход из пакета')).toBeInTheDocument();
   });

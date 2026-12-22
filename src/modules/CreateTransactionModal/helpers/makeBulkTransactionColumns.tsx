@@ -18,7 +18,7 @@ import TransactionCategorySelect from 'src/shared/transactions/components/Transa
 import TransactionRowRemoveButton from 'src/shared/transactions/components/TransactionRowRemoveButton';
 
 export const makeBulkTransactionColumns = ({
-  accounts,
+  accountGroups,
   categories,
   rows,
   rowErrors,
@@ -61,6 +61,7 @@ export const makeBulkTransactionColumns = ({
     width: 170,
     render: (_, { key, description }) => (
       <Input
+        placeholder="Введите описание"
         aria-label="Описание строки"
         value={description}
         onChange={(event) => onChange({ key, changes: { description: event.target.value } })}
@@ -105,11 +106,13 @@ export const makeBulkTransactionColumns = ({
       return (
         <>
           <AppSelect
+            placeholder="Выберите счёт"
             aria-label="Счёт строки"
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : undefined}
             className="create-transaction-modal__control"
-            options={accounts}
+            options={accountGroups}
+            popupMatchSelectWidth={false}
             value={accountId}
             status={error ? 'error' : undefined}
             onChange={(value: string) => onChange({ key, changes: { accountId: value } })}

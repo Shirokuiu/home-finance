@@ -11,7 +11,11 @@ function GracePeriodSettings() {
   return (
     <>
       <Form.Item name={['grace', 'mode']} label="Тип льготного периода">
-        <AppSelect allowClear options={[...GRACE_OPTIONS]} />
+        <AppSelect
+          placeholder="Выберите тип льготного периода"
+          allowClear
+          options={[...GRACE_OPTIONS]}
+        />
       </Form.Item>
       <div className="account-form__grid">
         {(current || mode === 'purchase') && (
@@ -21,7 +25,7 @@ function GracePeriodSettings() {
             label="Максимальный льготный период, дней"
             rules={[{ type: 'integer', min: 1, message: 'Введите целое число больше нуля' }]}
           >
-            <InputNumber />
+            <InputNumber placeholder="Например, 55" />
           </Form.Item>
         )}
         {mode === 'statement' && (
@@ -31,7 +35,7 @@ function GracePeriodSettings() {
             label="День формирования выписки"
             rules={[DAY_RULE]}
           >
-            <InputNumber />
+            <InputNumber placeholder="От 1 до 31" />
           </Form.Item>
         )}
         {current && (
@@ -50,7 +54,7 @@ function GracePeriodSettings() {
               label="Сумма для сохранения льготного периода, ₽"
               rules={[...MONEY_RULES]}
             >
-              <InputNumber decimalSeparator="," />
+              <InputNumber placeholder="0,00" decimalSeparator="," />
             </Form.Item>
           </>
         )}
