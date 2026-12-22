@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { getTransactionAccountOptions } from 'src/shared/transactions/helpers';
 import { Form, Input } from 'antd';
 import TransactionAmountInput from 'src/modules/CreateTransactionModal/components/TransactionAmountInput';
 import TransactionDateInput from 'src/modules/CreateTransactionModal/components/TransactionDateInput';
@@ -14,6 +16,8 @@ function SingleTransactionForm({
   onPopupChange,
   amountRef,
 }: SingleTransactionFormProps) {
+  const accountGroups = useMemo(() => getTransactionAccountOptions(accounts), [accounts]);
+
   return (
     <Form component={false} layout="vertical">
       <Form.Item
@@ -77,7 +81,8 @@ function SingleTransactionForm({
           id="transaction-account"
           className="create-transaction-modal__control"
           value={draft.accountId}
-          options={accounts}
+          options={accountGroups}
+          popupMatchSelectWidth={false}
           onChange={(accountId: string) => onChange({ accountId })}
           onOpenChange={onPopupChange}
         />

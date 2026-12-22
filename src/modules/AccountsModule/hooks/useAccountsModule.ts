@@ -1,3 +1,4 @@
+import { ACCOUNT_GROUPS } from 'src/shared/accounts/constants';
 import { useAppDispatch, useAppSelector } from 'src/shared/hooks';
 import { selectAccounts } from 'src/store/slices/accountsSlice/selectors';
 import { accountsSlice } from 'src/store/slices/accountsSlice/accountsSlice';
@@ -5,11 +6,7 @@ import type { Account } from 'src/shared/accounts/types';
 import type { AccountFormSession } from 'src/modules/AccountFormModule/types';
 import { useState } from 'react';
 import { useMultiSelectWithAll } from 'src/shared/components/AppMultiSelectWithAll/hooks';
-import {
-  ACCOUNT_GROUPS,
-  ACCOUNT_TYPE_OPTIONS,
-  ALL_ACCOUNT_TYPES,
-} from 'src/modules/AccountsModule/constants';
+import { ACCOUNT_TYPE_OPTIONS, ALL_ACCOUNT_TYPES } from 'src/modules/AccountsModule/constants';
 
 export const useAccountsModule = () => {
   const dispatch = useAppDispatch();

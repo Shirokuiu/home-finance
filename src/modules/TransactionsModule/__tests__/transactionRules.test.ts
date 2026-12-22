@@ -7,7 +7,11 @@ import type { CategoryRecord } from 'src/modules/CategoryFormModule/types';
 import { validateTransactionDraft } from 'src/modules/CreateTransactionModal/helpers';
 import { useTransactionForm } from 'src/modules/CreateTransactionModal/hooks/useTransactionForm';
 import { TransactionAmountType } from 'src/shared/constants';
-import { formatTransactionAmount, parseTransactionAmount } from 'src/shared/transactions/helpers';
+import {
+  getTransactionAccountOptions,
+  formatTransactionAmount,
+  parseTransactionAmount,
+} from 'src/shared/transactions/helpers';
 import type { EntryCategory, Transaction } from 'src/shared/transactions/types';
 
 const ACCOUNTS = selectAccountOptions(createMockStore().getState());
@@ -17,6 +21,15 @@ const CATEGORIES: EntryCategory[] = [
 ];
 
 describe('Правила транзакций', () => {
+  it('группирует счета по типу, пропускает пустые группы и сохраняет идентификаторы', () => {
+    const groups = getTransactionAccountOptions(
+      ACCOUNTS.filter(({ type }) => type !== 'SAVINGS_ACCOUNT'),
+    );
+    expect(groups.map(({ label }) => label)).toEqual(['Дебетовые карты', 'Кредитные карты']);
+    expect(groups[1].options).toContainEqual(expect.objectContaining({ value: 'ozon-credit' }));
+    expect(groups[0].options).toContainEqual(expect.objectContaining({ value: 'sber' }));
+  });
+
   it.each(['-1', '0', '1,001', '1.000', 'foo', '999999999999999999999'])(
     'отклоняет сумму %s',
     (input) => {
@@ -62,8 +75,8 @@ describe('Правила транзакций', () => {
       { id: 'one', accountId: 'debit', amountKopecks: 300000 },
       { id: 'two', accountId: 'tinkoff-credit-1', amountKopecks: 250000 },
       { id: 'three', accountId: 'ozon-credit', amountKopecks: 150000 },
-      { id: 'removed', accountId: 'cash', amountKopecks: 100, removed: true },
-      { id: 'previous', accountId: 'cash', amountKopecks: 100, date: '2026-11-25' },
+      { id: 'removed', accountId: 'sber', amountKopecks: 100, removed: true },
+      { id: 'previous', accountId: 'sber', amountKopecks: 100, date: '2026-11-25' },
     ].map((transaction) => ({
       categoryId: category.id,
       type: TransactionAmountType.Expense,
@@ -84,7 +97,7 @@ describe('Правила транзакций', () => {
     act(() => result.current.openForm());
     act(() => result.current.selectMode('single'));
     act(() =>
-      result.current.changeSingle({ categoryId: 'food', accountId: 'cash', amount: '10,25' }),
+      result.current.changeSingle({ categoryId: 'food', accountId: 'sber', amount: '10,25' }),
     );
 
     await act(async () => {
