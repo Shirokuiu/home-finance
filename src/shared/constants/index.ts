@@ -5,6 +5,7 @@ export const PageRoutes = {
   Transactions: '/transactions',
   Categories: '/categories',
   Accounts: '/accounts',
+  Planning: '/planning',
 } as const;
 
 export const TransactionAmountType = {

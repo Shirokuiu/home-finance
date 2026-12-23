@@ -32,6 +32,7 @@ export const useTransactionForm = ({
     createTransactionDraft(localToday),
   );
   const [showSingleErrors, setShowSingleErrors] = useState(false);
+  const [transferDirty, setTransferDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const baseline = useRef(single);
   const busy = useRef(false);
@@ -49,6 +50,7 @@ export const useTransactionForm = ({
   const openForm = () => {
     const date = dayjs().format(TRANSACTION_DATES.Storage);
     const initial = createTransactionDraft(date);
+    setTransferDirty(false);
     setSessionDate(date);
     setMode(TRANSACTION_FORM_DEFAULT_MODE);
     setSingle(initial);
@@ -85,7 +87,7 @@ export const useTransactionForm = ({
       return;
     }
 
-    if (!singleDirty && !bulk.dirty) {
+    if (!singleDirty && !bulk.dirty && !transferDirty) {
       setOpen(false);
       return;
     }
@@ -130,7 +132,7 @@ export const useTransactionForm = ({
     busy.current = true;
     setSaving(true);
     try {
-      const otherDraftDirty = mode === 'single' ? bulk.dirty : singleDirty;
+      const otherDraftDirty = transferDirty || (mode === 'single' ? bulk.dirty : singleDirty);
       if (!keepOpen && otherDraftDirty && !(await confirmDiscard(true))) {
         return;
       }
@@ -213,7 +215,13 @@ export const useTransactionForm = ({
     }
   };
 
+  const beforeTransfer = async () =>
+    (!singleDirty && !bulk.dirty) || Boolean(await confirmDiscard(true));
   return {
+    transferDirty,
+    markTransferDirty: () => setTransferDirty(true),
+    finishTransfer: () => setOpen(false),
+    beforeTransfer,
     accounts,
     open,
     mode,

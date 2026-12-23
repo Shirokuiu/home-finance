@@ -1,3 +1,4 @@
+import type { Transfer } from 'src/shared/planning/types';
 import type { ObjectValues } from 'src/shared/types/shared';
 import type { TableProps } from 'antd';
 import type { ColumnType } from 'antd/es/table';
@@ -7,6 +8,8 @@ import type { TransactionAmountType } from 'src/shared/constants';
 export type TransactionDataType = {
   key: string;
   category: string;
+  transfer?: Transfer;
+  route?: string;
   categoryId?: string;
   description: string;
   amount: TransactionDataTypeAmount;
@@ -14,7 +17,7 @@ export type TransactionDataType = {
 };
 
 export type TransactionDataTypeAmount = {
-  type: ObjectValues<typeof TransactionAmountType>;
+  type: ObjectValues<typeof TransactionAmountType> | 'TRANSFER';
   value: string;
 };
 

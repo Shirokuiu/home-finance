@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Flex } from 'antd';
 import TransactionsTable from 'src/modules/TransactionsModule/components/TransactionsTable/TransactionsTable';
 import TransactionsAdd from 'src/modules/TransactionsModule/components/TransactionsAdd/TransactionsAdd';
@@ -12,6 +13,7 @@ import { useTransactionCategoryFilters } from 'src/modules/TransactionsModule/ho
 import './transactions-module.scss';
 
 function TransactionsModule() {
+  const [filters, setFilters] = useState<string[]>([ALL_TRANSACTION_CATEGORIES]);
   const categoryOptions = useTransactionCategoryFilters();
 
   return (
@@ -22,6 +24,7 @@ function TransactionsModule() {
       </Flex>
       <FiltersBar className="transactions-module__filters">
         <AppMultiSelectWithAll
+          onChange={setFilters}
           allValue={ALL_TRANSACTION_CATEGORIES}
           defaultValues={[ALL_TRANSACTION_CATEGORIES]}
           selectOptions={categoryOptions}
@@ -32,7 +35,7 @@ function TransactionsModule() {
           defaultValue="PERIOD_CURRENT_YEAR"
         />
       </FiltersBar>
-      <TransactionsTable />
+      <TransactionsTable filters={filters} />
     </div>
   );
 }

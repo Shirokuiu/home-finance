@@ -10,5 +10,6 @@ export type AppMultiSelectWithAllProps<T extends string | number> = Omit<
   UseMultiSelectWithAllProps<T>,
   'options'
 > & {
+  onChange?: (values: T[]) => void;
   selectOptions: SelectProps['options'];
 };

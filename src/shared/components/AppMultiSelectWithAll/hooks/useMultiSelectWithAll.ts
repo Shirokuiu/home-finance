@@ -11,18 +11,13 @@ export const useMultiSelectWithAll = <T extends string | number>({
   );
 
   const handleChange = (next: T[]) => {
-    setSelectedValues((previous) => {
-      const hasAll = next.includes(allValue);
-      const hadAll = previous.includes(allValue);
-
-      if (next.length === 0 || (hasAll && (!hadAll || next.length === 1))) {
-        return [allValue];
-      }
-
-      const withoutAll = next.filter((value) => value !== allValue);
-
-      return withoutAll.length > 0 ? withoutAll : [allValue];
-    });
+    const hasAll = next.includes(allValue);
+    const reset =
+      next.length === 0 || (hasAll && (!selectedValues.includes(allValue) || next.length === 1));
+    const selected = next.filter((value) => value !== allValue);
+    const values = reset || !selected.length ? [allValue] : selected;
+    setSelectedValues(values);
+    return values;
   };
 
   return {

@@ -4,7 +4,7 @@ export type SummaryCardProps = Readonly<{
   iconId: SvgSpriteIconIdValue;
   title: string;
   summary: string;
-  periodChangeConfig: SummaryCardPeriodChangeConfig;
+  periodChangeConfig?: SummaryCardPeriodChangeConfig;
 }>;
 
 export type SummaryCardPeriodChangeConfig = {

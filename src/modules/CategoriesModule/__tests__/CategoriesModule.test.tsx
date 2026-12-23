@@ -158,3 +158,25 @@ describe('Форма категорий', { timeout: 15000 }, () => {
     });
   });
 });
+
+it('хранит настройки планирования независимо от расходного лимита', async () => {
+  const store = renderCategories();
+  fireEvent.click(screen.getByRole('button', { name: 'Добавить' }));
+  const dialog = within(await screen.findByRole('dialog'));
+  fireEvent.change(dialog.getByLabelText('Название категории'), { target: { value: 'Спорт' } });
+  fireEvent.click(dialog.getByRole('checkbox', { name: 'Участвует в ежемесячном планировании' }));
+  fireEvent.change(await dialog.findByLabelText('Целевая сумма, ₽'), {
+    target: { value: '2500,25' },
+  });
+  fireEvent.click(
+    dialog.getByRole('checkbox', { name: 'Переносить перерасход на следующий месяц' }),
+  );
+  fireEvent.click(dialog.getByRole('button', { name: 'Создать категорию' }));
+  await waitFor(() =>
+    expect(store.getState().categories.at(-1)?.values).toMatchObject({
+      name: 'Спорт',
+      planning: { strategy: 'target', amount: 250025, carryPositive: true, carryNegative: false },
+    }),
+  );
+  expect(store.getState().categories.at(-1)?.values).not.toHaveProperty('budget');
+}, 20000);

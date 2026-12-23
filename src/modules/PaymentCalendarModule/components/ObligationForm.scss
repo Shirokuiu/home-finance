@@ -1,0 +1,13 @@
+.obligation-form {
+  &__grid {
+    display: grid;
+    align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+    column-gap: var(--account-form-spacing);
+  }
+
+  .ant-picker,
+  .ant-input-number {
+    width: 100%;
+  }
+}

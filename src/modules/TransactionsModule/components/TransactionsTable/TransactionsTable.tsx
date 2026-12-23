@@ -1,13 +1,17 @@
+import CreateTransferModal from 'src/modules/CreateTransferModal/CreateTransferModal';
+import type { TransactionsTableProps } from './types/types';
 import { useTransactionsTable } from 'src/modules/TransactionsModule/hooks/useTransactionsTable';
 import { AppTable } from 'src/shared/components/AppTable';
 
-function TransactionsTable() {
-  const { columns, dataSource, saveRow, messageHolder } = useTransactionsTable();
+function TransactionsTable({ filters }: TransactionsTableProps) {
+  const { editing, closeTransfer, columns, dataSource, saveRow, messageHolder } =
+    useTransactionsTable(filters);
 
   return (
     <>
       {messageHolder}
-      <AppTable columns={columns} dataSource={dataSource} onRowSave={saveRow} />
+      {editing && <CreateTransferModal transfer={editing} onClose={closeTransfer} />}
+      <AppTable scroll={{ x: 980 }} columns={columns} dataSource={dataSource} onRowSave={saveRow} />
     </>
   );
 }
