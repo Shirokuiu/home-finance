@@ -14,12 +14,14 @@ export const AmountTypeColorMap = {
   [TransactionAmountType.Income]: 'tp-color-green-500',
   [TransactionAmountType.Expense]: 'tp-color-red-500',
   [TransactionAmountType.Credit]: '',
+  TRANSFER: '',
 } as const;
 
 export const AmountTypeSignMap = {
   [TransactionAmountType.Income]: '+',
   [TransactionAmountType.Expense]: '-',
   [TransactionAmountType.Credit]: '',
+  TRANSFER: '',
 } as const;
 
 export const AppTableTransactionCategoryColumn = {

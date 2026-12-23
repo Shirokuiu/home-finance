@@ -8,6 +8,7 @@ import './AppMultiSelectWithAll.scss';
 function AppMultiSelectWithAll<T extends string | number>({
   allValue,
   defaultValues,
+  onChange,
   selectOptions,
 }: AppMultiSelectWithAllProps<T>) {
   const { selectedValues, options, handleChange } = useMultiSelectWithAll({
@@ -30,7 +31,10 @@ function AppMultiSelectWithAll<T extends string | number>({
         <AppMultiSelectWithAllMaxTagPlaceholder omittedValues={omittedValues} />
       )}
       popupMatchSelectWidth={400}
-      onChange={handleChange}
+      onChange={(next) => {
+        const values = handleChange(next);
+        onChange?.(values);
+      }}
     />
   );
 }

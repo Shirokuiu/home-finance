@@ -1,3 +1,4 @@
+import type { CategoryBudgetSettings, BudgetAllocationStrategy } from 'src/shared/planning/types';
 import type { CategoryCardModuleProps } from 'src/modules/CategoryCard/types/types';
 import type { MONTH_END_PAYMENT_OPTION, TransactionAmountType } from 'src/shared/constants';
 
@@ -11,6 +12,7 @@ export type CategoryValues = CategoryCommonValues &
   (
     | {
         type: typeof TransactionAmountType.Expense;
+        planning?: CategoryBudgetSettings;
         budget?: Readonly<{ limit: number; period: BudgetPeriod }>;
       }
     | {
@@ -39,6 +41,11 @@ export type CategoryDraft = {
   type: CategoryType;
   name?: string;
   description?: string;
+  participates?: boolean;
+  strategy?: BudgetAllocationStrategy;
+  allocationAmount?: number;
+  carryPositive?: boolean;
+  carryNegative?: boolean;
   hasBudget?: boolean;
   limit?: number | null;
   period?: BudgetPeriod;

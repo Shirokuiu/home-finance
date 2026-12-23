@@ -1,3 +1,4 @@
+import { toKopecks } from 'src/shared/planning/helpers';
 import { UNSPECIFIED_PAYMENT_DAY } from 'src/modules/CategoryFormModule/constants';
 import type { CategoryDraft, CategoryValues } from 'src/modules/CategoryFormModule/types';
 import { TransactionAmountType } from 'src/shared/constants';
@@ -13,15 +14,29 @@ export const getCategoryValues = (draft: CategoryDraft): CategoryValues | undefi
 
   switch (draft.type) {
     case TransactionAmountType.Expense: {
+      const planning =
+        draft.participates && draft.strategy
+          ? {
+              strategy: draft.strategy,
+              amount: draft.strategy === 'manual' ? 0 : toKopecks(draft.allocationAmount ?? 0),
+              carryPositive: Boolean(draft.carryPositive),
+              carryNegative: Boolean(draft.carryNegative),
+            }
+          : undefined;
       if (!draft.hasBudget) {
-        return { ...common, type: draft.type };
+        return { ...common, type: draft.type, planning };
       }
 
       if (draft.limit == null || !draft.period) {
         return undefined;
       }
 
-      return { ...common, type: draft.type, budget: { limit: draft.limit, period: draft.period } };
+      return {
+        ...common,
+        type: draft.type,
+        planning,
+        budget: { limit: draft.limit, period: draft.period },
+      };
     }
     case TransactionAmountType.Income: {
       const schedule = draft.hasSchedule

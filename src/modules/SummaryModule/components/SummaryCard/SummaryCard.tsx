@@ -24,20 +24,22 @@ function SummaryCard({
         <p className="tp-reset tp-25-26-500 tp-color-theme-tertiary summary-card__result">
           {summary}
         </p>
-        <Flex
-          align="center"
-          className={`summary-card__change summary-card__change--${periodChangeConfig.type}`}
-        >
-          <SvgSpriteIcon
-            className={`summary-card__change-svg summary-card__change-svg--${periodChangeConfig.type}`}
-            width={15}
-            height={17}
-            id={SvgSpriteIconId.CaretUp}
-          />
-          <span className="tp-14-16-500 summary-card__change-value">
-            {periodChangeConfig.value}
-          </span>
-        </Flex>
+        {periodChangeConfig && (
+          <Flex
+            align="center"
+            className={`summary-card__change summary-card__change--${periodChangeConfig.type}`}
+          >
+            <SvgSpriteIcon
+              className={`summary-card__change-svg summary-card__change-svg--${periodChangeConfig.type}`}
+              width={15}
+              height={17}
+              id={SvgSpriteIconId.CaretUp}
+            />
+            <span className="tp-14-16-500 summary-card__change-value">
+              {periodChangeConfig.value}
+            </span>
+          </Flex>
+        )}
       </Flex>
     </div>
   );

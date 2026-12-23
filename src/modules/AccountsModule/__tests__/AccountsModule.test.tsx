@@ -13,7 +13,7 @@ it('показывает использование лимита только н
   expect(screen.getAllByRole('article')).toHaveLength(7);
   expect(screen.getAllByRole('progressbar')).toHaveLength(2);
   expect(screen.getByText('23,3%')).toBeInTheDocument();
-  expect(screen.getByText('0%')).toBeInTheDocument();
+  expect(screen.getByText('11,7%')).toBeInTheDocument();
 
   fireEvent.change(screen.getByPlaceholderText('Найти...'), { target: { value: 'ozon' } });
   expect(screen.getAllByRole('article')).toHaveLength(2);

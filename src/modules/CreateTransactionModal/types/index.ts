@@ -11,7 +11,7 @@ import type {
 } from 'src/shared/transactions/types';
 
 export type TransactionAmountInputRef = ComponentRef<typeof InputNumber>;
-export type TransactionFormMode = 'single' | 'bulk';
+export type TransactionFormMode = 'single' | 'bulk' | 'transfer';
 export type TransactionFormDraft = {
   categoryId?: string;
   amount: string;

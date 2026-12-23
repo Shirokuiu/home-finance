@@ -11,6 +11,7 @@ function AppTable<T extends { key: Key }>({
   onRowSave,
   scroll,
   locale,
+  summary,
 }: AppTableProps<T>) {
   const { dataSource: editableDataSource, editableColumns } = useEditableTable({
     initialDataSource: editable && !onRowSave ? dataSource : undefined,
@@ -25,6 +26,7 @@ function AppTable<T extends { key: Key }>({
       components={editable ? DefaultEditableComponents : undefined}
       scroll={scroll}
       locale={locale}
+      summary={summary}
       pagination={false}
     />
   );

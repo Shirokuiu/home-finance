@@ -19,13 +19,20 @@ export const INITIAL_ACCOUNTS = [
   },
   {
     id: 'tbank-secondary',
+    lastFour: '0042',
     type: 'DEBIT_CARD',
     name: 'Т-Банк',
     balance: 85420,
     income: 120000,
     expenses: 34580,
   },
-  { id: 'tinkoff-credit-1', type: 'CREDIT_CARD', name: 'Т-Банк', creditLimit: 300000, debt: 0 },
+  {
+    id: 'tinkoff-credit-1',
+    type: 'CREDIT_CARD',
+    name: 'Т-Банк Platinum',
+    creditLimit: 300000,
+    debt: 35000,
+  },
   { id: 'ozon-credit', type: 'CREDIT_CARD', name: 'Ozon Банк', creditLimit: 150000, debt: 35000 },
   {
     id: 'tbank-savings',

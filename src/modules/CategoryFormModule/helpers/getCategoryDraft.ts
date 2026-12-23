@@ -1,3 +1,4 @@
+import { toRubles } from 'src/shared/planning/helpers';
 import { CATEGORY_FORM_DEFAULTS } from 'src/modules/CategoryFormModule/constants';
 import type { CategoryDraft, CategoryValues } from 'src/modules/CategoryFormModule/types';
 import { TransactionAmountType } from 'src/shared/constants';
@@ -18,6 +19,11 @@ export const getCategoryDraft = (values?: CategoryValues): CategoryDraft => {
     case TransactionAmountType.Expense:
       return {
         ...common,
+        participates: Boolean(values.planning),
+        strategy: values.planning?.strategy ?? 'target',
+        allocationAmount: values.planning ? toRubles(values.planning.amount) : undefined,
+        carryPositive: values.planning?.carryPositive ?? true,
+        carryNegative: values.planning?.carryNegative ?? true,
         hasBudget: Boolean(values.budget),
         limit: values.budget?.limit,
         period: values.budget?.period ?? CATEGORY_FORM_DEFAULTS.period,

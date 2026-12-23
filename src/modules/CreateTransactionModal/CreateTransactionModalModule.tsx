@@ -1,3 +1,4 @@
+import TransferForm from 'src/modules/CreateTransferModal/components/TransferForm';
 import { Segmented } from 'antd';
 import BulkTransactionForm from 'src/modules/CreateTransactionModal/components/BulkTransactionForm';
 import CreateTransactionModalFooter from 'src/modules/CreateTransactionModal/components/CreateTransactionModalFooter/CreateTransactionModalFooter';
@@ -20,30 +21,42 @@ function CreateTransactionModalModule({ categories, form }: CreateTransactionMod
       width={TRANSACTION_FORM_WIDTHS[form.mode]}
       onCancel={form.closeForm}
       footer={
-        <CreateTransactionModalFooter
-          mode={form.mode}
-          count={form.bulk.ready.length}
-          saving={form.saving}
-          onCancel={form.closeForm}
-          onSave={() => {
-            void form.save();
-          }}
-          onSaveAndAdd={() => {
-            void form.save(true);
-          }}
-        />
+        form.mode === 'transfer' ? null : (
+          <CreateTransactionModalFooter
+            mode={form.mode}
+            count={form.bulk.ready.length}
+            saving={form.saving}
+            onCancel={form.closeForm}
+            onSave={() => {
+              void form.save();
+            }}
+            onSaveAndAdd={() => {
+              void form.save(true);
+            }}
+          />
+        )
       }
       title="Добавление транзакций"
     >
+      <Segmented
+        className="create-transaction-modal__mode"
+        aria-label="Режим добавления транзакций"
+        block
+        options={TRANSACTION_FORM_MODES}
+        value={form.mode}
+        onChange={form.selectMode}
+      />
+      {(form.mode === 'transfer' || form.transferDirty) && (
+        <div hidden={form.mode !== 'transfer'}>
+          <TransferForm
+            onCancel={form.closeForm}
+            beforeSave={form.beforeTransfer}
+            onDirty={form.markTransferDirty}
+            onClose={form.finishTransfer}
+          />
+        </div>
+      )}
       <form onSubmit={(event) => event.preventDefault()} onKeyDownCapture={form.handleKeyDown}>
-        <Segmented
-          className="create-transaction-modal__mode"
-          aria-label="Режим добавления транзакций"
-          block
-          options={TRANSACTION_FORM_MODES}
-          value={form.mode}
-          onChange={form.selectMode}
-        />
         {form.mode === 'single' && (
           <SingleTransactionForm
             accounts={form.accounts}

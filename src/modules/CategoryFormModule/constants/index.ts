@@ -11,6 +11,9 @@ export const CATEGORY_PAYMENT_LABELS = { Advance: 'Аванс', Settlement: 'Р�
 export const CATEGORY_FORM_DEFAULTS = {
   type: TransactionAmountType.Expense,
   period: 'month',
+  strategy: 'target',
+  carryPositive: true,
+  carryNegative: true,
   repaidPrincipal: 0,
   advanceDay: UNSPECIFIED_PAYMENT_DAY,
   settlementDay: UNSPECIFIED_PAYMENT_DAY,

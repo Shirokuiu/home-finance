@@ -1,3 +1,7 @@
+import { SwapOutlined, EditOutlined } from '@ant-design/icons';
+import { Flex } from 'antd';
+import { AppButton } from 'src/shared/components/AppButton';
+import type { Transfer } from 'src/shared/planning/types';
 import {
   AppTableTransactionAmountColumn,
   AppTableTransactionCategoryColumn,
@@ -17,12 +21,16 @@ import type { EntryCategory } from 'src/shared/transactions/types';
 export const makeColumns = ({
   categories,
   removedKeys,
+  onEditTransfer,
+  onRemoveTransfer,
   onRowChange,
   onRowRemove,
   onRowRestore,
 }: {
   categories: readonly EntryCategory[];
   removedKeys: TransactionDataType['key'][];
+  onEditTransfer: (transfer: Transfer) => void;
+  onRemoveTransfer: (transfer: Transfer) => void;
   onRowChange: (row: TransactionDataType) => void;
   onRowRemove?: (key: TransactionDataType['key']) => void;
   onRowRestore?: (key: TransactionDataType['key']) => void;
@@ -32,24 +40,37 @@ export const makeColumns = ({
     width: '350px',
     hasEditableClassName: false,
     isActive: ({ key }) => !removedKeys.includes(key),
-    render: (_, row) => (
-      <TransactionCategorySelect
-        categories={categories}
-        value={row.categoryId}
-        label="Категория транзакции"
-        disableOpenOnArrowDown
-        disabled={removedKeys.includes(row.key)}
-        className="transactions-module__category-select"
-        onChange={(categoryId) => onRowChange({ ...row, categoryId })}
-      />
-    ),
+    render: (_, row) =>
+      row.transfer ? (
+        <Flex gap={8} align="center">
+          <SwapOutlined />
+          <strong>Перевод между счетами</strong>
+        </Flex>
+      ) : (
+        <TransactionCategorySelect
+          categories={categories}
+          value={row.categoryId}
+          label="Категория транзакции"
+          disableOpenOnArrowDown
+          disabled={removedKeys.includes(row.key)}
+          className="transactions-module__category-select"
+          onChange={(categoryId) => onRowChange({ ...row, categoryId })}
+        />
+      ),
   },
   {
     ...AppTableTransactionDescriptionColumn,
     editControl: 'textarea',
-    editable: ({ key }) => !removedKeys.includes(key),
+    editable: ({ key, transfer }) => !transfer && !removedKeys.includes(key),
     isActive: ({ key }) => !removedKeys.includes(key),
-    render: (value: TransactionDataType['description']) => {
+    render: (value: TransactionDataType['description'], row) => {
+      if (row.transfer)
+        return (
+          <Flex vertical gap={4}>
+            <span>{row.route}</span>
+            {value && <small>{value}</small>}
+          </Flex>
+        );
       if (!value) {
         return <span className="tp-style-italic tp-color-gray-300">Без описания</span>;
       }
@@ -60,7 +81,7 @@ export const makeColumns = ({
   {
     ...AppTableTransactionAmountColumn,
     width: '200px',
-    editable: ({ key }) => !removedKeys.includes(key),
+    editable: ({ key, transfer }) => !transfer && !removedKeys.includes(key),
     isActive: ({ key }) => !removedKeys.includes(key),
     getEditValue: getAmountEditValue,
     applyEditValue: applyAmountEditValue,
@@ -69,7 +90,7 @@ export const makeColumns = ({
   {
     ...AppTableTransactionDateColumn,
     width: '150px',
-    editable: ({ key }) => !removedKeys.includes(key),
+    editable: ({ key, transfer }) => !transfer && !removedKeys.includes(key),
     isActive: ({ key }) => !removedKeys.includes(key),
     applyEditValue: applyDateEditValue,
     render: (value: TransactionDataType['date']) => <AppTableDateCellDefault value={value} />,
@@ -77,8 +98,20 @@ export const makeColumns = ({
   {
     key: 'options',
     dataIndex: 'options',
-    width: '50px',
-    render: (_, { key }) => {
+    width: '90px',
+    render: (_, { key, transfer }) => {
+      if (transfer)
+        return (
+          <Flex>
+            <AppButton
+              type="text"
+              aria-label="Редактировать перевод"
+              icon={<EditOutlined />}
+              onClick={() => onEditTransfer(transfer)}
+            />
+            <TransactionRowRemoveButton onClick={() => onRemoveTransfer(transfer)} />
+          </Flex>
+        );
       const removed = removedKeys.includes(key);
 
       return (

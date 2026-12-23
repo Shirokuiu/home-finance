@@ -30,6 +30,11 @@ function MainHeaderModule() {
               Счета
             </NavLink>
           </li>
+          <li className="tp-14-16-500">
+            <NavLink className={getNavItemClassName} to={PageRoutes.Planning}>
+              Планирование
+            </NavLink>
+          </li>
         </ul>
       </CenterLayout>
     </div>

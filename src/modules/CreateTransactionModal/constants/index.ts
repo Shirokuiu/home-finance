@@ -5,9 +5,10 @@ export const TRANSACTION_FORM_DEFAULT_MODE = 'bulk';
 export const TRANSACTION_FORM_MODES = [
   { label: 'Массовое добавление', value: 'bulk' },
   { label: 'Одна транзакция', value: 'single' },
+  { label: 'Перевод', value: 'transfer' },
 ] as const satisfies { label: string; value: TransactionFormMode }[];
 
-export const TRANSACTION_FORM_WIDTHS = { single: 520, bulk: 1150 } as const;
+export const TRANSACTION_FORM_WIDTHS = { single: 520, transfer: 600, bulk: 1150 } as const;
 
 export const BULK_TABLE_SCROLL = { x: 1080, y: 'min(36svh, 420px)' } as const;
 

@@ -36,6 +36,44 @@ const selectOption = async ({ input, value }: { input: HTMLElement; value: strin
 };
 
 describe('Добавление транзакций', { timeout: 25000 }, () => {
+  it('создаёт перевод без категории, позволяет его изменить и отменить', async () => {
+    const { store, dialog, originalCount } = await renderTransactions();
+    const initial = store.getState().accounts;
+    fireEvent.click(dialog.getByRole('radio', { name: 'Перевод' }));
+    await selectOption({
+      input: dialog.getByLabelText('Счёт отправления'),
+      value: 'Сбербанк — Дебетовая карта',
+    });
+    await selectOption({
+      input: dialog.getByLabelText('Счёт получения'),
+      value: 'Ozon Банк — Кредитная карта',
+    });
+    expect(
+      await dialog.findByText('Погашение задолженности по кредитной карте'),
+    ).toBeInTheDocument();
+    fireEvent.change(dialog.getByLabelText('Сумма, ₽'), { target: { value: '25000' } });
+    fireEvent.click(dialog.getByRole('button', { name: 'Перевести' }));
+    expect(
+      await dialog.findByText('Недостаточно средств на счёте отправления'),
+    ).toBeInTheDocument();
+    fireEvent.change(dialog.getByLabelText('Сумма, ₽'), { target: { value: '1000' } });
+    fireEvent.click(dialog.getByRole('button', { name: 'Перевести' }));
+    const row = (await screen.findByText('Перевод между счетами')).closest('tr')!;
+    expect(store.getState().transactions).toHaveLength(originalCount);
+    expect(store.getState().accounts[1]).toMatchObject({ balance: 23500 });
+    const filter = document.querySelector<HTMLInputElement>(
+      '.app-multi-select-with-all__option-select input',
+    )!;
+    await selectOption({ input: filter, value: 'Переводы' });
+    expect(screen.queryByText('Описание 2')).not.toBeInTheDocument();
+    fireEvent.click(within(row).getByLabelText('Редактировать перевод'));
+    const edit = within(await screen.findByRole('dialog'));
+    fireEvent.change(edit.getByLabelText('Сумма, ₽'), { target: { value: '2000' } });
+    fireEvent.click(edit.getByRole('button', { name: 'Сохранить' }));
+    await waitFor(() => expect(store.getState().accounts[1]).toMatchObject({ balance: 22500 }));
+    fireEvent.click(within(row).getByLabelText('Удалить строку'));
+    expect(store.getState().accounts).toEqual(initial);
+  });
   it('сохраняет покупку с копейками и оставляет реквизиты для следующей операции', async () => {
     const { store, originalCount, dialog } = await renderTransactions();
     fireEvent.click(dialog.getByRole('radio', { name: 'Одна транзакция' }));

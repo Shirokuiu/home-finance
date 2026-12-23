@@ -1,5 +1,16 @@
 .category-form-modal.ant-modal {
   top: max(16px, calc((100svh - var(--category-form-modal-reference-height)) / 2));
+
+  .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: min(var(--category-form-modal-reference-height), calc(100dvh - 32px));
+  }
+
+  .ant-modal-body {
+    min-height: 0;
+    overflow-y: auto;
+  }
 }
 
 .category-form {
